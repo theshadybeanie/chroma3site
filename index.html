@@ -65,7 +65,7 @@
                    background:radial-gradient(90% 120% at 100% 0%, color-mix(in srgb, var(--c) 22%, transparent), transparent 60%), #121214;
                    border:1px solid #232327; transform-origin:50% 0; will-change:transform; }
     .panel-art { position:relative; min-height:16rem; border-top:1px solid #232327; }
-    .panel-art svg { position:absolute; inset:0; width:100%; height:100%; }
+    .panel-art img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
     .panel-title { font-family:'Inter Tight',sans-serif; font-weight:700; letter-spacing:-.055em; line-height:.9; font-size:clamp(2.8rem,6.4vw,6.6rem); }
     @media (min-width:900px) { .panel-inner { grid-template-columns:1fr 1.15fr; } .panel-art { border-top:0; border-left:1px solid #232327; } }
     /* work gallery */
@@ -89,7 +89,7 @@
     .menu-overlay { position:fixed; inset:0; z-index:60; background:#0a0a0b; display:flex; flex-direction:column;
                      clip-path:circle(0% at calc(100% - 3rem) 2rem); transition:clip-path .7s cubic-bezier(.7,0,.2,1); visibility:hidden; }
     .menu-overlay.open { clip-path:circle(150% at calc(100% - 3rem) 2rem); visibility:visible; }
-    .menu-link { font-family:'Inter Tight',sans-serif; font-weight:700; letter-spacing:-.05em; line-height:1; font-size:clamp(2.4rem,8vw,6rem);
+    .menu-link { font-family:'Inter Tight',sans-serif; font-weight:700; letter-spacing:-.05em; line-height:1; font-size:clamp(2.2rem,7vw,5.5rem);
                   display:flex; align-items:baseline; gap:1rem; color:#f2f1ee; transition:color .3s, transform .3s; }
     .menu-link small { font-family:Inter,sans-serif; font-size:.8rem; letter-spacing:.1em; color:#8d8d95; font-weight:400; }
     .menu-links:hover .menu-link { color:#2e2e33; }
@@ -132,13 +132,14 @@
       <span class="eyebrow">Index</span>
       <button id="menu-close" class="eyebrow text-paper py-2 pl-6 flex items-center gap-3" aria-label="Close menu">Close <span class="text-lg leading-none">✕</span></button>
     </div>
-    <nav class="menu-links flex-1 flex flex-col justify-center gap-3 md:gap-4 px-6 md:px-10">
+    <nav class="menu-links flex-1 flex flex-col justify-center gap-2 md:gap-3 px-6 md:px-10">
       <a href="#reel" class="menu-link"><small>01</small>Showreel</a>
-      <a href="#work" class="menu-link"><small>02</small>Selected work</a>
-      <a href="#practices" class="menu-link"><small>03</small>Practices</a>
-      <a href="#consulting" class="menu-link"><small>04</small>Architecture</a>
-      <a href="#social" class="menu-link"><small>05</small>Feed</a>
-      <a href="#contact" class="menu-link"><small>06</small>Let's talk</a>
+      <a href="#work" class="menu-link"><small>02</small>Work</a>
+      <a href="video-editing.html" class="menu-link"><small>03</small>Video &amp; motion</a>
+      <a href="architecture-consulting.html" class="menu-link"><small>04</small>Architecture</a>
+      <a href="project-management.html" class="menu-link"><small>05</small>Project management</a>
+      <a href="#founder" class="menu-link"><small>06</small>Founder</a>
+      <a href="#contact" class="menu-link"><small>07</small>Let's talk</a>
     </nav>
     <div class="px-6 md:px-10 py-6 flex justify-between eyebrow"><a href="mailto:azwina@chroma3.me" class="hover:text-paper">azwina@chroma3.me</a><span>© 2026</span></div>
   </div>
@@ -147,7 +148,7 @@
     <!-- Hero -->
     <section class="hero px-6 md:px-10" id="hero">
       <p class="relative z-10 pt-6 pr-20 md:pr-0 max-w-[21rem] text-[15px] leading-snug text-mute" id="hero-intro"><strong class="text-paper font-semibold">CHROMA3®</strong> is a studio for the screen and the site. We make films and motion design, give architecture consulting, and manage projects from the first brief to handover.</p>
-      <div class="stack" id="stack" aria-hidden="true"><div class="hcard"><img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?q=80&w=1400&auto=format&fit=crop" alt="" /></div><div class="hcard"><svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice"><use href="#art-project-management"/></svg></div><div class="hcard"><img src="https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?q=80&w=1400&auto=format&fit=crop" alt="" /></div><div class="hcard"><svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice"><use href="#art-architecture-consulting"/></svg></div></div>
+      <div class="stack" id="stack" aria-hidden="true"><div class="hcard"><img src="assets/img/video-film-set.jpg" alt="" /></div><div class="hcard"><img src="assets/img/pm-site-plan.jpg" alt="" /></div><div class="hcard"><img src="assets/img/motion-gradient.jpg" alt="" /></div><div class="hcard"><img src="assets/img/arch-concert-hall.jpg" alt="" /></div></div>
       <p class="hidden md:block absolute right-6 md:right-10 bottom-8 font-display font-semibold text-xl md:text-3xl tracking-tight" id="hero-c">© 2026</p>
       <span id="mark-slot" class="absolute left-6 md:left-10 bottom-6 md:bottom-8" aria-hidden="true"></span>
     </section>
@@ -182,10 +183,10 @@
             </div>
             <div>
               <ul class="text-[15px] text-paper/85 border-b border-white/10"><li><a href="video-editing.html" class="flex items-center justify-between gap-4 py-3.5 border-t border-white/10 hover:text-white transition group"><span>Video editing</span><span class="opacity-40 group-hover:opacity-100 transition" aria-hidden="true">→</span></a></li><li><a href="motion-design-vfx.html" class="flex items-center justify-between gap-4 py-3.5 border-t border-white/10 hover:text-white transition group"><span>Motion design &amp; VFX</span><span class="opacity-40 group-hover:opacity-100 transition" aria-hidden="true">→</span></a></li><li><a href="sound-design-mix.html" class="flex items-center justify-between gap-4 py-3.5 border-t border-white/10 hover:text-white transition group"><span>Sound design &amp; mix</span><span class="opacity-40 group-hover:opacity-100 transition" aria-hidden="true">→</span></a></li></ul>
-              <a href="#reel" class="mt-7 inline-flex items-center gap-3 px-5 py-3 rounded-full bg-paper text-ink text-sm font-medium hover:bg-white transition">Watch the showreel <span aria-hidden="true">→</span></a>
+              <a href="video-editing.html" class="mt-7 inline-flex items-center gap-3 px-5 py-3 rounded-full bg-paper text-ink text-sm font-medium hover:bg-white transition">Explore video &amp; motion <span aria-hidden="true">→</span></a>
             </div>
           </div>
-          <div class="panel-art"><svg viewBox="0 0 800 400" preserveAspectRatio="xMaxYMid slice"><use href="#art-video-editing"/></svg></div>
+          <div class="panel-art"><img src="assets/img/video-film-set.jpg" alt="Film crew lighting a night shoot" loading="lazy" /></div>
         </div>
       </article>
       <article class="panel" id="consulting" style="--c:#3d7bff">
@@ -201,7 +202,7 @@
               <a href="architecture-consulting.html" class="mt-7 inline-flex items-center gap-3 px-5 py-3 rounded-full bg-paper text-ink text-sm font-medium hover:bg-white transition">Architecture consulting <span aria-hidden="true">→</span></a>
             </div>
           </div>
-          <div class="panel-art"><svg viewBox="0 0 800 400" preserveAspectRatio="xMaxYMid slice"><use href="#art-architecture-consulting"/></svg></div>
+          <div class="panel-art"><img src="assets/img/arch-drafting.jpg" alt="Architect drafting a plan with pencil and ruler" loading="lazy" /></div>
         </div>
       </article>
       <article class="panel" style="--c:#2fe38f">
@@ -217,7 +218,7 @@
               <a href="project-management.html" class="mt-7 inline-flex items-center gap-3 px-5 py-3 rounded-full bg-paper text-ink text-sm font-medium hover:bg-white transition">Project management <span aria-hidden="true">→</span></a>
             </div>
           </div>
-          <div class="panel-art"><svg viewBox="0 0 800 400" preserveAspectRatio="xMaxYMid slice"><use href="#art-project-management"/></svg></div>
+          <div class="panel-art"><img src="assets/img/pm-site-plan.jpg" alt="Project lead on site checking a plan" loading="lazy" /></div>
         </div>
       </article>
       </div>
@@ -363,6 +364,28 @@
       <ol class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-6"><li class="border-t border-line pt-4"><span class="font-display text-3xl font-semibold text-mute">01</span><div class="font-semibold mt-2">Brief</div><p class="text-mute text-sm mt-1">We agree goals, constraints and what success looks like.</p></li><li class="border-t border-line pt-4"><span class="font-display text-3xl font-semibold text-mute">02</span><div class="font-semibold mt-2">Plan</div><p class="text-mute text-sm mt-1">Scope, programme and budget in one document.</p></li><li class="border-t border-line pt-4"><span class="font-display text-3xl font-semibold text-mute">03</span><div class="font-semibold mt-2">Deliver</div><p class="text-mute text-sm mt-1">Weekly coordination, reviews and reporting.</p></li><li class="border-t border-line pt-4"><span class="font-display text-3xl font-semibold text-mute">04</span><div class="font-semibold mt-2">Handover</div><p class="text-mute text-sm mt-1">Final records and a clean close-out.</p></li></ol>
     </section>
 
+    <!-- Founder -->
+    <section id="founder" class="px-6 md:px-10 max-w-[90rem] mx-auto py-24 md:py-32">
+      <h2 class="display-h font-display font-bold tracking-[-.06em] leading-[.86] text-[clamp(3rem,8vw,8rem)] up">Our founder</h2>
+      <div class="mt-14 grid md:grid-cols-[1fr_1.1fr] gap-10 md:gap-16 items-end">
+        <figure class="founder-photo relative overflow-hidden rounded-[4px] bg-panel aspect-[4/5]">
+          <img src="assets/img/azwina-azmi.jpg" alt="Azwina Azmi, founder of CHROMA3" class="absolute inset-0 w-full h-full object-cover" loading="lazy" />
+          <figcaption class="absolute inset-x-0 bottom-0 p-6 md:p-8 bg-gradient-to-t from-black/80 via-black/30 to-transparent">
+            <p class="font-display font-bold tracking-[-.05em] leading-[.9] text-[clamp(2.4rem,5vw,4.5rem)] text-white">Azwina Azmi</p>
+            <p class="text-white/80 text-sm mt-2">Founder, CHROMA3</p>
+          </figcaption>
+        </figure>
+        <div class="up">
+          <p class="font-display font-semibold tracking-[-.03em] leading-[1.12] text-[clamp(1.6rem,2.8vw,2.6rem)]">Azwina founded CHROMA3 to bring two ways of working under one roof: the storytelling of film and motion, and the discipline of architecture and project delivery.</p>
+          <div class="mt-8 space-y-5 text-mute leading-relaxed max-w-xl">
+            <p>She leads every engagement personally, from the first conversation to the final file or handover, so clients always know who is responsible and never get lost between teams.</p>
+            <p>Her approach is the same whether the brief is a campaign film or a building: listen closely, plan clearly, and take care of the details that make finished work feel effortless. She believes good work should be understood as well as admired, and that clear communication is part of the craft.</p>
+          </div>
+          <a href="#contact" class="mt-10 inline-flex items-center gap-3 px-5 py-3 rounded-full bg-paper text-ink text-sm font-medium hover:bg-white transition">Work with Azwina <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
     <!-- Social Feed (live Instagram embeds) -->
   <section id="social" class="px-6 md:px-10 max-w-[90rem] py-24 mx-auto mb-28 scroll-mt-20">
     <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-5">
@@ -417,9 +440,9 @@
     </div>
     <div class="max-w-[90rem] mx-auto mt-24 flex flex-col md:flex-row md:items-end justify-between gap-8 border-t border-line pt-8">
       <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-mute">
-        <a href="#work" class="hover:text-paper">Work</a><a href="#practices" class="hover:text-paper">Practices</a><a href="#consulting" class="hover:text-paper">Architecture</a><a href="#social" class="hover:text-paper">Feed</a><a href="#contact" class="hover:text-paper">Contact</a>
+        <a href="#work" class="hover:text-paper">Work</a><a href="#practices" class="hover:text-paper">Practices</a><a href="#consulting" class="hover:text-paper">Architecture</a><a href="#founder" class="hover:text-paper">Founder</a><a href="#social" class="hover:text-paper">Feed</a><a href="#contact" class="hover:text-paper">Contact</a>
       </div>
-      <div class="text-xs text-mute">© 2026 CHROMA3</div>
+      <div class="text-xs text-mute">Photography: <a href="https://unsplash.com" class="underline underline-offset-2 hover:text-paper" target="_blank" rel="noopener">Unsplash</a> · © 2026 CHROMA3</div>
     </div>
     <div class="mt-8 overflow-hidden" aria-hidden="true"><div class="font-display font-bold tracking-[-.065em] leading-[.8] text-[19vw] whitespace-nowrap">CHROMA3<sup class="text-[.3em] align-top">®</sup></div></div>
   </footer>
@@ -553,6 +576,9 @@
             scrollTrigger: { trigger: img.closest('.work-item'), containerAnimation: tw, start: 'left right', end: 'right left', scrub: true } }));
         }
       });
+      // 11. Founder photo: slow drift inside its frame
+      gsap.fromTo('.founder-photo img', { yPercent: -6, scale: 1.12 }, { yPercent: 6, scale: 1.12, ease: 'none',
+        scrollTrigger: { trigger: '.founder-photo', start: 'top bottom', end: 'bottom top', scrub: true } });
       addEventListener('load', () => ScrollTrigger.refresh());
     }
   </script>

@@ -111,6 +111,13 @@
       .wm-letter { animation:none; transform:none; opacity:1; } .menu-overlay { transition:none; }
     }
 
+
+    .roll { display:inline-block; height:1em; overflow:hidden; line-height:1; vertical-align:top; }
+    .roll-col { display:flex; flex-direction:column; transition:transform 1.6s cubic-bezier(.2,.8,.15,1); }
+    .roll-col span { height:1em; display:block; line-height:1; }
+    .stat-num { font-family:'Bricolage Grotesque',sans-serif; font-weight:800; letter-spacing:-.05em; font-size:clamp(5rem,13vw,11rem); line-height:1; }
+    .tool-chip { border:1px solid #2a2c33; border-radius:9999px; padding:.7rem 1.4rem; font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:1.15rem; letter-spacing:-.01em; transition:border-color .3s, background .3s; }
+    .tool-chip:hover { border-color:#ecebe6; background:#14151a; }
     .rule-list li { border-top:1px solid #2a2c33; }
     .rule-list li:last-child { border-bottom:1px solid #2a2c33; }
   </style>
@@ -205,7 +212,7 @@
   </section>
 
   <!-- Showreel (YouTube: ihfukjl8ANg) -->
-  <section id="reel" class="px-6 max-w-[90rem] mx-auto mb-28 scroll-mt-20">
+  <section id="reel" class="px-6 md:px-10 max-w-[90rem] mx-auto mb-28 scroll-mt-20">
     <div id="reel-container" onclick="playShowreel()" class="relative aspect-video w-full rounded-2xl overflow-hidden bg-panel border border-line group cursor-pointer shadow-2xl" role="button" tabindex="0" aria-label="Play showreel" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();playShowreel();}">
       <div class="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-t from-black/80 via-black/30 to-transparent z-10">
         <div class="w-20 h-20 rounded-full bg-white/10 backdrop-blur-md border border-white/25 flex items-center justify-center group-hover:scale-110 group-hover:bg-cr transition duration-300">
@@ -218,7 +225,7 @@
   </section>
 
   <!-- Selected Work -->
-  <section id="work" class="px-6 max-w-[90rem] mx-auto mb-28 scroll-mt-20">
+  <section id="work" class="px-6 md:px-10 max-w-[90rem] mx-auto mb-28 scroll-mt-20">
     <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-5">
       <div>
         <p class="eyebrow mb-3">(Work)</p><h2 class="font-display text-4xl md:text-6xl font-extrabold tracking-tight">Selected work</h2>
@@ -271,8 +278,40 @@
     </div>
   </section>
 
+  <!-- In numbers -->
+  <section id="numbers" class="px-6 md:px-10 max-w-[90rem] mx-auto mb-28 md:mb-40 scroll-mt-20">
+    <p class="eyebrow mb-3">(In numbers)</p>
+    <h2 class="font-display text-4xl md:text-6xl font-extrabold tracking-tight mb-12">How we work, counted</h2>
+    <div class="grid md:grid-cols-3 border-t border-line">
+      <div class="py-8 md:pr-8 md:border-r border-line reveal">
+        <div class="stat-num text-cr"><span class="roll" data-roll="4" aria-hidden="true"></span><span class="sr-only">4</span></div>
+        <p class="font-display text-xl font-bold mt-4">Steps in every engagement</p>
+        <p class="text-mute text-sm mt-1.5 max-w-xs">Brief, plan, deliver, handover. Same path whether it's a film or a building.</p>
+      </div>
+      <div class="py-8 md:px-8 md:border-r border-line border-t md:border-t-0 reveal reveal-d1">
+        <div class="stat-num text-cb"><span class="roll" data-roll="3" aria-hidden="true"></span><span class="sr-only">3</span></div>
+        <p class="font-display text-xl font-bold mt-4">Aspect ratios delivered</p>
+        <p class="text-mute text-sm mt-1.5 max-w-xs">16:9, 1:1 and 9:16, so one edit works on every platform.</p>
+      </div>
+      <div class="py-8 md:pl-8 border-t md:border-t-0 border-line reveal reveal-d2">
+        <div class="stat-num text-cg"><span class="roll" data-roll="2" aria-hidden="true"></span><span class="sr-only">2</span></div>
+        <p class="font-display text-xl font-bold mt-4">Editing suites</p>
+        <p class="text-mute text-sm mt-1.5 max-w-xs">Premiere Pro and DaVinci Resolve, chosen to suit your pipeline.</p>
+      </div>
+    </div>
+
+    <div class="mt-16 reveal">
+      <p class="eyebrow mb-5">(Toolstack)</p>
+      <div class="flex flex-wrap gap-3">
+        <span class="tool-chip">Premiere Pro</span>
+        <span class="tool-chip">DaVinci Resolve</span>
+        <span class="tool-chip">After Effects</span>
+      </div>
+    </div>
+  </section>
+
   <!-- Studio capabilities -->
-  <section id="services" class="px-6 max-w-[90rem] mx-auto mb-28 scroll-mt-20">
+  <section id="services" class="px-6 md:px-10 max-w-[90rem] mx-auto mb-28 scroll-mt-20">
     <p class="eyebrow mb-3">(Capabilities)</p><h2 class="font-display text-4xl md:text-6xl font-extrabold tracking-tight mb-10">Capabilities &amp; toolstack</h2>
     <div class="grid md:grid-cols-3 border-t border-line">
       <a href="video-editing.html" class="group block py-8 reveal md:pr-8 md:border-r border-line">
@@ -364,7 +403,7 @@
   </section>
 
   <!-- Social Feed (live Instagram embeds) -->
-  <section id="social" class="px-6 max-w-[90rem] mx-auto mb-28 scroll-mt-20">
+  <section id="social" class="px-6 md:px-10 max-w-[90rem] mx-auto mb-28 scroll-mt-20">
     <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-5">
       <div>
         <p class="eyebrow mb-3">(Feed)</p><h2 class="font-display text-4xl md:text-6xl font-extrabold tracking-tight">On the feed</h2>
@@ -464,6 +503,25 @@
     // Scroll reveals
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
     document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // Rolling digits
+    (function(){
+      const els = document.querySelectorAll('[data-roll]');
+      els.forEach(el => {
+        const n = +el.dataset.roll;
+        el.innerHTML = '<span class="roll-col">' + [0,1,2,3,4,5,6,7,8,9].map(d => '<span>' + d + '</span>').join('') + '</span>';
+        el.firstChild.style.transform = 'translateY(0)';
+        el._n = n;
+      });
+      const o = new IntersectionObserver(es => es.forEach(e => {
+        if (!e.isIntersecting) return;
+        const el = e.target, col = el.firstChild;
+        if (matchMedia('(prefers-reduced-motion:reduce)').matches) col.style.transition = 'none';
+        col.style.transform = 'translateY(-' + el._n + 'em)';
+        o.unobserve(el);
+      }), { threshold: .6 });
+      els.forEach(el => o.observe(el));
+    })();
 
     // Statement: words light up as you scroll
     (function(){

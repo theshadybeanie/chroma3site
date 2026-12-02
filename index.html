@@ -1,144 +1,112 @@
 <!DOCTYPE html>
-<html lang="en" class="dark scroll-smooth">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="color-scheme" content="dark" />
-  <meta name="theme-color" content="#0c0d10" />
+  <meta name="theme-color" content="#0a0a0b" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CHROMA3 | Video, Motion, Architecture Consulting & Project Management</title>
+  <title>CHROMA3 | Video, Motion, Architecture Consulting &amp; Project Management</title>
   <meta name="description" content="CHROMA3: video editing and motion design, plus architecture consulting and project management." />
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hanken+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Hanken Grotesk"', 'system-ui', 'sans-serif'],
-            display: ['"Bricolage Grotesque"', '"Hanken Grotesk"', 'system-ui', 'sans-serif'],
-          },
-          colors: {
-            ink: '#0c0d10',
-            panel: '#14151a',
-            line: '#2a2c33',
-            paper: '#ecebe6',
-            mute: '#9b9ca6',
-            cr: '#ff4057',  // red   : video & motion
-            cb: '#3d7bff',  // blue  : architecture
-            cg: '#2fe38f'   // green : project management
-          }
-        }
-      }
-    }
+    tailwind.config = { darkMode:'class', theme:{ extend:{
+      fontFamily:{ sans:['Inter','system-ui','sans-serif'], display:['"Inter Tight"','Inter','system-ui','sans-serif'] },
+      colors:{ ink:'#0a0a0b', panel:'#141416', line:'#232327', paper:'#f2f1ee', mute:'#8d8d95', cr:'#ff4057', cb:'#3d7bff', cg:'#2fe38f' } } } }
   </script>
   <style>
-    html { background:#0c0d10; color-scheme:dark; }
-    body { background:#0c0d10; color:#ecebe6; }
-    .glass-nav { background:rgba(12,13,16,.82); backdrop-filter:blur(14px); }
-    :focus-visible { outline:2px solid #ecebe6; outline-offset:3px; border-radius:6px; }
+    html { background:#0a0a0b; color-scheme:dark; }
+    body { background:#0a0a0b; color:#f2f1ee; }
+    html.lenis, html.lenis body { height:auto; }
+    .lenis.lenis-smooth { scroll-behavior:auto !important; }
+    :focus-visible { outline:2px solid #f2f1ee; outline-offset:3px; border-radius:6px; }
+    .eyebrow { font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:#8d8d95; }
 
-    /* Hero: three additive circles (the RGB model video is built on) converge once on load */
-    .rgb { position:relative; isolation:isolate; width:min(78vw,440px); aspect-ratio:1; background:#0c0d10; }
-    .rgb i { position:absolute; width:62%; aspect-ratio:1; border-radius:9999px; mix-blend-mode:screen; opacity:.92;
-             animation:converge 1.9s cubic-bezier(.2,.7,.2,1) both; }
-    .rgb .r { left:0; top:0; background:#ff4057; --dx:-34%; --dy:-24%; }
-    .rgb .g { right:0; top:0; background:#2fe38f; --dx:34%; --dy:-24%; }
-    .rgb .b { left:19%; bottom:0; background:#3d7bff; --dx:0%; --dy:36%; }
-    @keyframes converge { from { transform:translate(var(--dx),var(--dy)); opacity:0; } to { transform:none; opacity:.92; } }
-    @media (prefers-reduced-motion:reduce) { .rgb i { animation:none; } html { scroll-behavior:auto; } }
+    /* hero */
+    .hero { position:relative; height:100svh; min-height:620px; overflow:hidden; }
+    .stack { position:absolute; left:50%; top:46%; width:min(30vw,340px); aspect-ratio:3/4; transform:translate(-50%,-50%); }
+    .hcard { position:absolute; inset:0; border-radius:4px; overflow:hidden; background:#141416; box-shadow:0 30px 60px -20px rgba(0,0,0,.8); will-change:transform; }
+    .hcard img, .hcard svg { width:100%; height:100%; object-fit:cover; display:block; }
+    .mark { position:fixed; left:24px; z-index:55; transform-origin:0 0; font-family:'Inter Tight',sans-serif; font-weight:700;
+             letter-spacing:-.065em; line-height:.8; white-space:nowrap; color:#f2f1ee; font-size:clamp(4.2rem,19vw,22rem); will-change:transform; mix-blend-mode:difference; }
+    .mark sup { font-size:.32em; vertical-align:top; position:relative; top:.12em; letter-spacing:0; margin-left:.02em; }
+    @media (min-width:768px) { .mark { left:40px; } }
+    .mark-rgb { display:inline-block; width:.62em; height:.62em; position:relative; isolation:isolate; margin-left:.06em; vertical-align:.04em; }
 
-    .filter-btn { background:#14151a; color:#9b9ca6; border:1px solid #2a2c33; }
-    .filter-btn:hover { color:#ecebe6; }
-    .filter-btn[aria-pressed="true"] { background:#ecebe6; color:#0c0d10; border-color:#ecebe6; }
+    /* statement + prose */
+    .statement .w { color:#2e2e33; transition:color .25s; }
+    .statement .w.on { color:#f2f1ee; }
 
-    /* ===== Möbius-inspired layer ===== */
-    .wordmark { font-family:'Bricolage Grotesque',sans-serif; font-weight:800; letter-spacing:-.055em; line-height:.82;
-                font-size:clamp(3.4rem,21.5vw,30rem); position:relative; white-space:nowrap; }
-    .wordmark sup { font-size:.16em; letter-spacing:0; vertical-align:top; position:relative; top:.5em; margin-left:.08em; font-weight:500; }
-    .wm-glow { position:absolute; inset:-20% -2%; z-index:0; pointer-events:none; filter:blur(70px); opacity:.5; }
-    .wm-glow i { position:absolute; border-radius:9999px; mix-blend-mode:screen; width:34%; aspect-ratio:1; transition:transform .6s cubic-bezier(.2,.7,.2,1); }
-    .wm-glow .r { background:#ff4057; left:6%; top:8%; }
-    .wm-glow .g { background:#2fe38f; left:36%; top:34%; }
-    .wm-glow .b { background:#3d7bff; left:62%; top:6%; }
-    .wm-letter { display:inline-block; transform:translateY(105%); opacity:0; animation:rise 1.1s cubic-bezier(.2,.7,.2,1) forwards; }
-    .wm-wrap { overflow:hidden; padding-bottom:.06em; }
-    @keyframes rise { to { transform:none; opacity:1; } }
+    /* motion section */
+    .motion-wrap { position:relative; height:220vh; }
+    .motion-sticky { position:sticky; top:0; height:100vh; display:flex; flex-direction:column; justify-content:center; overflow:hidden; }
+    .motion-word { font-family:'Inter Tight',sans-serif; font-weight:700; letter-spacing:-.06em; line-height:.86; font-size:clamp(3.4rem,13.5vw,15rem); white-space:nowrap; text-align:center; }
+    .motion-ghost { color:transparent; -webkit-text-stroke:1px #2e2e33; }
+    .reel-card { position:absolute; left:50%; top:50%; width:min(78vw,980px); margin-left:calc(min(78vw,980px) / -2); z-index:5; }
 
-    .eyebrow { font-size:.72rem; letter-spacing:.18em; text-transform:uppercase; color:#9b9ca6; }
+    /* services */
+    .svc-letter { font-family:'Inter Tight',sans-serif; font-weight:500; color:#2e2e33; font-size:clamp(2.4rem,5vw,4.5rem); line-height:.9; flex:none; transition:color .4s; }
+    .svc:hover .svc-letter { color:#f2f1ee; }
+    .svc-text { font-family:'Inter Tight',sans-serif; font-weight:600; letter-spacing:-.035em; line-height:1.06; font-size:clamp(1.9rem,3.8vw,3.6rem); max-width:18ch; }
+    .pill { font-size:.8rem; padding:.55rem 1rem; border-radius:9999px; background:#17171a; border:1px solid #232327; color:#d7d6d2; }
 
-    .marquee { overflow:hidden; border-block:1px solid #2a2c33; }
-    .marquee-track { display:flex; width:max-content; animation:marq 38s linear infinite; }
-    .marquee:hover .marquee-track { animation-play-state:paused; }
-    .marquee-track span { font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:clamp(1.6rem,4vw,3rem); letter-spacing:-.02em;
-                          padding:1.1rem 2rem; display:flex; align-items:center; gap:2rem; white-space:nowrap; }
-    .marquee-track b { width:.7rem; height:.7rem; border-radius:9999px; display:inline-block; }
-    @keyframes marq { to { transform:translateX(-50%); } }
+    /* numbers */
+    .clip-num { font-family:'Inter Tight',sans-serif; font-weight:700; letter-spacing:-.08em; line-height:.8; font-size:clamp(10rem,30vw,26rem);
+                 background-size:cover; background-position:50% 50%; -webkit-background-clip:text; background-clip:text; color:transparent; }
 
-    .reveal { opacity:0; transform:translateY(34px); transition:opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }
-    .reveal.in { opacity:1; transform:none; }
-    .reveal-d1 { transition-delay:.08s } .reveal-d2 { transition-delay:.16s } .reveal-d3 { transition-delay:.24s }
+    /* process gantt */
+    .gantt { position:relative; }
+    .g-cols { position:absolute; inset:0; display:grid; grid-template-columns:repeat(12,1fr); pointer-events:none; }
+    .g-cols i { border-left:1px solid #1d1d21; }
+    .g-cols i:last-child { border-right:1px solid #1d1d21; }
+    .g-row { display:grid; grid-template-columns:repeat(12,1fr); padding:.9rem 0; position:relative; }
+    .g-bar { background:#f2f1ee; color:#0a0a0b; height:3.2rem; display:flex; align-items:center; padding:0 1rem; font-weight:600; font-family:'Inter Tight',sans-serif;
+              transform-origin:0 50%; white-space:nowrap; overflow:hidden; }
+    .g-row:nth-child(2) .g-bar { background:#ff4057; color:#fff; }
+    .g-row:nth-child(4) .g-bar { background:#3d7bff; color:#fff; }
+    .g-row:nth-child(5) .g-bar { background:#2fe38f; }
 
-    .statement .w { color:#3a3c45; transition:color .35s ease; }
-    .statement .w.on { color:#ecebe6; }
-
-    .menu-overlay { position:fixed; inset:0; z-index:60; background:#0c0d10; display:flex; flex-direction:column;
-                    clip-path:circle(0% at calc(100% - 3rem) 2rem); transition:clip-path .7s cubic-bezier(.7,0,.2,1); visibility:hidden; }
+    /* menu overlay (from previous design) */
+    .menu-overlay { position:fixed; inset:0; z-index:60; background:#0a0a0b; display:flex; flex-direction:column;
+                     clip-path:circle(0% at calc(100% - 3rem) 2rem); transition:clip-path .7s cubic-bezier(.7,0,.2,1); visibility:hidden; }
     .menu-overlay.open { clip-path:circle(150% at calc(100% - 3rem) 2rem); visibility:visible; }
-    .menu-link { font-family:'Bricolage Grotesque',sans-serif; font-weight:800; letter-spacing:-.04em; line-height:1;
-                 font-size:clamp(2.4rem,8vw,6rem); display:flex; align-items:baseline; gap:1rem; color:#ecebe6; transition:color .3s, transform .3s; }
-    .menu-link small { font-family:'Hanken Grotesk',sans-serif; font-size:.8rem; letter-spacing:.1em; color:#9b9ca6; font-weight:400; }
-    .menu-links:hover .menu-link { color:#3a3c45; }
-    .menu-links .menu-link:hover { color:#ecebe6; transform:translateX(12px); }
+    .menu-link { font-family:'Inter Tight',sans-serif; font-weight:700; letter-spacing:-.05em; line-height:1; font-size:clamp(2.4rem,8vw,6rem);
+                  display:flex; align-items:baseline; gap:1rem; color:#f2f1ee; transition:color .3s, transform .3s; }
+    .menu-link small { font-family:Inter,sans-serif; font-size:.8rem; letter-spacing:.1em; color:#8d8d95; font-weight:400; }
+    .menu-links:hover .menu-link { color:#2e2e33; }
+    .menu-links .menu-link:hover { color:#f2f1ee; transform:translateX(12px); }
 
-    .project-card .thumb img { filter:grayscale(.55) contrast(1.05); transition:filter .6s, transform .7s cubic-bezier(.2,.7,.2,1); }
-    .project-card:hover .thumb img { filter:none; transform:scale(1.06); }
-    .project-card .idx { font-family:'Bricolage Grotesque',sans-serif; font-weight:700; }
+    /* contact */
+    .fill-form { font-family:'Inter Tight',sans-serif; font-weight:600; letter-spacing:-.035em; line-height:1.35; font-size:clamp(1.5rem,4vw,3.2rem); }
+    .fill-form input, .fill-form select { font:inherit; letter-spacing:inherit; color:#f2f1ee; background:transparent; border:0; border-bottom:2px solid #2e2e33;
+                                            padding:0 .25em; margin:0 .1em; max-width:100%; border-radius:0; transition:border-color .3s; }
+    .fill-form input::placeholder { color:#46464d; }
+    .fill-form input:focus, .fill-form select:focus { outline:none; border-color:#f2f1ee; }
+    .fill-form select option { background:#141416; color:#f2f1ee; font-size:1rem; }
 
-    .fill-form { font-family:'Bricolage Grotesque',sans-serif; font-weight:700; letter-spacing:-.03em; line-height:1.35; font-size:clamp(1.5rem,4vw,3rem); }
-    .fill-form input, .fill-form select { font:inherit; letter-spacing:inherit; color:#ecebe6; background:transparent; border:0; border-bottom:2px solid #3a3c45;
-                                          padding:0 .25em; margin:0 .1em; max-width:100%; border-radius:0; transition:border-color .3s; }
-    .fill-form input::placeholder { color:#4a4c56; }
-    .fill-form input:focus, .fill-form select:focus { outline:none; border-color:#ecebe6; }
-    .fill-form select option { background:#14151a; color:#ecebe6; font-size:1rem; }
-
-    .cursor-dot { position:fixed; left:0; top:0; width:14px; height:14px; border-radius:9999px; background:#ecebe6; mix-blend-mode:difference;
-                  pointer-events:none; z-index:90; opacity:0; transition:opacity .3s, width .25s, height .25s, margin .25s; }
-    .cursor-dot.big { width:64px; height:64px; margin:-25px 0 0 -25px; }
-    @media (hover:none), (pointer:coarse) { .cursor-dot { display:none; } }
-    @media (prefers-reduced-motion:reduce) {
-      .reveal { opacity:1; transform:none; transition:none; } .marquee-track { animation:none; }
-      .wm-letter { animation:none; transform:none; opacity:1; } .menu-overlay { transition:none; }
-    }
-
-
-    .roll { display:inline-block; height:1em; overflow:hidden; line-height:1; vertical-align:top; }
-    .roll-col { display:flex; flex-direction:column; transition:transform 1.6s cubic-bezier(.2,.8,.15,1); }
-    .roll-col span { height:1em; display:block; line-height:1; }
-    .stat-num { font-family:'Bricolage Grotesque',sans-serif; font-weight:800; letter-spacing:-.05em; font-size:clamp(5rem,13vw,11rem); line-height:1; }
-    .tool-chip { border:1px solid #2a2c33; border-radius:9999px; padding:.7rem 1.4rem; font-family:'Bricolage Grotesque',sans-serif; font-weight:700; font-size:1.15rem; letter-spacing:-.01em; transition:border-color .3s, background .3s; }
-    .tool-chip:hover { border-color:#ecebe6; background:#14151a; }
-    .rule-list li { border-top:1px solid #2a2c33; }
-    .rule-list li:last-child { border-bottom:1px solid #2a2c33; }
+    .project-card .thumb img { filter:grayscale(.6); transition:filter .6s, transform .8s cubic-bezier(.2,.7,.2,1); }
+    .project-card:hover .thumb img { filter:none; transform:scale(1.05); }
+    .filter-btn { background:#141416; color:#8d8d95; border:1px solid #232327; }
+    .filter-btn:hover { color:#f2f1ee; }
+    .filter-btn[aria-pressed="true"] { background:#f2f1ee; color:#0a0a0b; border-color:#f2f1ee; }
+    .up { opacity:0; transform:translateY(40px); }
+    @media (prefers-reduced-motion:reduce) { .up { opacity:1; transform:none; } .menu-overlay { transition:none; } }
   </style>
 </head>
 <body class="antialiased font-sans selection:bg-paper selection:text-ink">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="art-video-editing" viewBox="0 0 800 400"><defs><radialGradient id="g-video-editing" cx="72%" cy="45%" r="65%"><stop offset="0" stop-color="#ff4057" stop-opacity=".30"/><stop offset="1" stop-color="#ff4057" stop-opacity="0"/></radialGradient></defs><rect width="800" height="400" fill="#0f1014"/><rect width="800" height="400" fill="url(#g-video-editing)"/><line x1="240" y1="38" x2="240" y2="56" stroke="#fff" stroke-opacity=".22"/><line x1="254" y1="38" x2="254" y2="47" stroke="#fff" stroke-opacity=".22"/><line x1="268" y1="38" x2="268" y2="47" stroke="#fff" stroke-opacity=".22"/><line x1="282" y1="38" x2="282" y2="47" stroke="#fff" stroke-opacity=".22"/><line x1="296" y1="38" x2="296" y2="47" stroke="#fff" stroke-opacity=".22"/><line x1="310" y1="38" x2="310" y2="56" stroke="#fff" stroke-opacity=".22"/><line x1="324" y1="38" x2="324" y2="47" stroke="#fff" stroke-opacity=".22"/><line x1="338" y1="38" x2="338" y2="47" stroke="#fff" stroke-opacity=".22"/><line x1="352" y1="38" x2="352" y2="47" stroke="#fff" stroke-opacity=".22"/><line x1="366" y1="38" x2="366" y2="47" stroke="#fff" stroke-opacity=".22"/><line x1="380" y1="38" x2="380" y2="56" stroke="#fff" stroke-opacity=".22"/><line x1="394" y1="38" x2="394" y2="47" stroke="#fff" stroke-opacity=".22"/><line x1="408" y1="38" x2="408" y2="47" stroke="#fff" stroke-opacity=".22"/><line x1="422" y1="38" x2="422" y2="47" stroke="#fff" stroke-opacity=".22"/><line x1="436" y1="38" x2="436" y2="47" stroke="#fff" stroke-opacity=".22"/><line x1="450" y1="38" x2="450" y2="56" stroke="#fff" stroke-opacity=".22"/><line x1="464" y1="38" x2="464" y2="47" stroke="#fff" stroke-opacity=".22"/><line x1="478" y1="38" x2="478" y2="47" stroke="#fff" stroke-opacity=".22"/><line x1="492" y1="38" x2="492" y2="47" stroke="#fff" stroke-opacity=".22"/><line x1="506" y1="38" x2="506" y2="47" stroke="#fff" stroke-opacity=".22"/><line x1="520" y1="38" x2="520" y2="56" stroke="#fff" stroke-opacity=".22"/><line x1="534" y1="38" x2="534" y2="47" stroke="#fff" stroke-opacity=".22"/><line x1="548" y1="38" x2="548" y2="47" stroke="#fff" stroke-opacity=".22"/><line x1="562" y1="38" x2="562" y2="47" stroke="#fff" stroke-opacity=".22"/><line x1="576" y1="38" x2="576" y2="47" stroke="#fff" stroke-opacity=".22"/><line x1="590" y1="38" x2="590" y2="56" stroke="#fff" stroke-opacity=".22"/><line x1="604" y1="38" x2="604" y2="47" stroke="#fff" stroke-opacity=".22"/><line x1="618" y1="38" x2="618" y2="47" stroke="#fff" stroke-opacity=".22"/><line x1="632" y1="38" x2="632" y2="47" stroke="#fff" stroke-opacity=".22"/><line x1="646" y1="38" x2="646" y2="47" stroke="#fff" stroke-opacity=".22"/><line x1="660" y1="38" x2="660" y2="56" stroke="#fff" stroke-opacity=".22"/><line x1="674" y1="38" x2="674" y2="47" stroke="#fff" stroke-opacity=".22"/><line x1="688" y1="38" x2="688" y2="47" stroke="#fff" stroke-opacity=".22"/><line x1="702" y1="38" x2="702" y2="47" stroke="#fff" stroke-opacity=".22"/><line x1="716" y1="38" x2="716" y2="47" stroke="#fff" stroke-opacity=".22"/><line x1="730" y1="38" x2="730" y2="56" stroke="#fff" stroke-opacity=".22"/><line x1="744" y1="38" x2="744" y2="47" stroke="#fff" stroke-opacity=".22"/><line x1="758" y1="38" x2="758" y2="47" stroke="#fff" stroke-opacity=".22"/><line x1="772" y1="38" x2="772" y2="47" stroke="#fff" stroke-opacity=".22"/><line x1="786" y1="38" x2="786" y2="47" stroke="#fff" stroke-opacity=".22"/><line x1="800" y1="38" x2="800" y2="56" stroke="#fff" stroke-opacity=".22"/><rect x="250" y="80" width="120" height="40" rx="6" fill="#ff4057" fill-opacity="0.95"/><rect x="250" y="80" width="120" height="9" rx="4" fill="#fff" fill-opacity=".18"/><rect x="378" y="80" width="90" height="40" rx="6" fill="#ff4057" fill-opacity="0.55"/><rect x="378" y="80" width="90" height="9" rx="4" fill="#fff" fill-opacity=".18"/><rect x="476" y="80" width="150" height="40" rx="6" fill="#ff4057" fill-opacity="0.8"/><rect x="476" y="80" width="150" height="9" rx="4" fill="#fff" fill-opacity=".18"/><rect x="634" y="80" width="140" height="40" rx="6" fill="#ff4057" fill-opacity="0.4"/><rect x="634" y="80" width="140" height="9" rx="4" fill="#fff" fill-opacity=".18"/><rect x="290" y="132" width="170" height="40" rx="6" fill="#ff4057" fill-opacity="0.5"/><rect x="290" y="132" width="170" height="9" rx="4" fill="#fff" fill-opacity=".18"/><rect x="468" y="132" width="110" height="40" rx="6" fill="#ff4057" fill-opacity="0.95"/><rect x="468" y="132" width="110" height="9" rx="4" fill="#fff" fill-opacity=".18"/><rect x="586" y="132" width="190" height="40" rx="6" fill="#ff4057" fill-opacity="0.6"/><rect x="586" y="132" width="190" height="9" rx="4" fill="#fff" fill-opacity=".18"/><rect x="250" y="184" width="80" height="40" rx="6" fill="#ff4057" fill-opacity="0.35"/><rect x="250" y="184" width="80" height="9" rx="4" fill="#fff" fill-opacity=".18"/><rect x="338" y="184" width="200" height="40" rx="6" fill="#ff4057" fill-opacity="0.75"/><rect x="338" y="184" width="200" height="9" rx="4" fill="#fff" fill-opacity=".18"/><rect x="546" y="184" width="120" height="40" rx="6" fill="#ff4057" fill-opacity="0.45"/><rect x="546" y="184" width="120" height="9" rx="4" fill="#fff" fill-opacity=".18"/><rect x="674" y="184" width="110" height="40" rx="6" fill="#ff4057" fill-opacity="0.85"/><rect x="674" y="184" width="110" height="9" rx="4" fill="#fff" fill-opacity=".18"/><rect x="250" y="308.2" width="3" height="23.5" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="256" y="300.6" width="3" height="38.7" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="262" y="294.7" width="3" height="50.7" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="268" y="291.4" width="3" height="57.2" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="274" y="291.5" width="3" height="57.1" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="280" y="294.9" width="3" height="50.3" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="286" y="301.0" width="3" height="38.1" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="292" y="308.7" width="3" height="22.7" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="298" y="316.6" width="3" height="6.8" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="304" y="310.7" width="3" height="18.7" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="310" y="306.2" width="3" height="27.6" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="316" y="304.6" width="3" height="30.7" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="322" y="306.0" width="3" height="28.0" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="328" y="309.7" width="3" height="20.5" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="334" y="314.8" width="3" height="10.4" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="340" y="314.1" width="3" height="11.8" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="346" y="310.3" width="3" height="19.4" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="352" y="308.8" width="3" height="22.4" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="358" y="310.1" width="3" height="19.7" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="364" y="314.2" width="3" height="11.5" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="370" y="313.5" width="3" height="12.9" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="376" y="306.3" width="3" height="27.4" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="382" y="299.5" width="3" height="41.1" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="388" y="294.3" width="3" height="51.3" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="394" y="292.0" width="3" height="56.0" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="400" y="293.0" width="3" height="54.1" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="406" y="297.2" width="3" height="45.6" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="412" y="304.0" width="3" height="31.9" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="418" y="312.3" width="3" height="15.3" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="424" y="313.3" width="3" height="13.3" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="430" y="306.4" width="3" height="27.3" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="436" y="301.8" width="3" height="36.4" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="442" y="300.3" width="3" height="39.4" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="448" y="301.9" width="3" height="36.3" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="454" y="305.9" width="3" height="28.3" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="460" y="311.2" width="3" height="17.6" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="466" y="316.6" width="3" height="6.7" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="472" y="313.2" width="3" height="13.7" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="478" y="311.3" width="3" height="17.5" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="484" y="312.1" width="3" height="15.8" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="490" y="315.7" width="3" height="8.7" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="496" y="312.7" width="3" height="14.5" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="502" y="306.2" width="3" height="27.5" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="508" y="300.2" width="3" height="39.6" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="514" y="295.9" width="3" height="48.2" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="520" y="294.4" width="3" height="51.3" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="526" y="296.1" width="3" height="47.8" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="532" y="301.0" width="3" height="38.0" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="538" y="308.3" width="3" height="23.3" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="544" y="316.9" width="3" height="6.1" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="550" y="308.6" width="3" height="22.8" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="556" y="301.7" width="3" height="36.6" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="562" y="297.4" width="3" height="45.2" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="568" y="296.3" width="3" height="47.4" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="574" y="298.3" width="3" height="43.3" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="580" y="302.9" width="3" height="34.3" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="586" y="308.8" width="3" height="22.4" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="592" y="314.8" width="3" height="10.4" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="598" y="314.5" width="3" height="11.1" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="604" y="312.0" width="3" height="16.0" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="610" y="312.3" width="3" height="15.5" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="616" y="315.2" width="3" height="9.5" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="622" y="313.8" width="3" height="12.4" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="628" y="308.0" width="3" height="24.1" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="634" y="302.6" width="3" height="34.8" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="640" y="298.9" width="3" height="42.1" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="646" y="298.0" width="3" height="43.9" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="652" y="300.3" width="3" height="39.4" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="658" y="305.6" width="3" height="28.9" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="664" y="313.1" width="3" height="13.8" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="670" y="312.3" width="3" height="15.4" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="676" y="304.0" width="3" height="31.9" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="682" y="297.5" width="3" height="45.0" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="688" y="293.8" width="3" height="52.4" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="694" y="293.3" width="3" height="53.3" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="700" y="296.1" width="3" height="47.8" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="706" y="301.4" width="3" height="37.2" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="712" y="308.1" width="3" height="23.9" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="718" y="314.7" width="3" height="10.5" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="724" y="313.9" width="3" height="12.2" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="730" y="310.8" width="3" height="18.3" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="736" y="310.6" width="3" height="18.8" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="742" y="313.0" width="3" height="13.9" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="748" y="316.5" width="3" height="7.0" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="754" y="311.1" width="3" height="17.8" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="760" y="306.2" width="3" height="27.6" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="766" y="303.0" width="3" height="34.1" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="772" y="302.4" width="3" height="35.3" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="778" y="304.8" width="3" height="30.3" rx="1.5" fill="#ff4057" fill-opacity=".55"/><rect x="784" y="310.2" width="3" height="19.7" rx="1.5" fill="#ff4057" fill-opacity=".55"/><line x1="520" y1="34" x2="520" y2="368" stroke="#fff" stroke-width="1.5"/><polygon points="511,26 529,26 520,40" fill="#fff"/></symbol><symbol id="art-motion-design-vfx" viewBox="0 0 800 400"><defs><radialGradient id="g-motion-design-vfx" cx="72%" cy="45%" r="65%"><stop offset="0" stop-color="#ff4057" stop-opacity=".30"/><stop offset="1" stop-color="#ff4057" stop-opacity="0"/></radialGradient></defs><rect width="800" height="400" fill="#0f1014"/><rect width="800" height="400" fill="url(#g-motion-design-vfx)"/><line x1="250" y1="30" x2="250" y2="380" stroke="#fff" stroke-opacity=".05"/><line x1="300" y1="30" x2="300" y2="380" stroke="#fff" stroke-opacity=".05"/><line x1="350" y1="30" x2="350" y2="380" stroke="#fff" stroke-opacity=".05"/><line x1="400" y1="30" x2="400" y2="380" stroke="#fff" stroke-opacity=".05"/><line x1="450" y1="30" x2="450" y2="380" stroke="#fff" stroke-opacity=".05"/><line x1="500" y1="30" x2="500" y2="380" stroke="#fff" stroke-opacity=".05"/><line x1="550" y1="30" x2="550" y2="380" stroke="#fff" stroke-opacity=".05"/><line x1="600" y1="30" x2="600" y2="380" stroke="#fff" stroke-opacity=".05"/><line x1="650" y1="30" x2="650" y2="380" stroke="#fff" stroke-opacity=".05"/><line x1="700" y1="30" x2="700" y2="380" stroke="#fff" stroke-opacity=".05"/><line x1="750" y1="30" x2="750" y2="380" stroke="#fff" stroke-opacity=".05"/><line x1="250" y1="30" x2="800" y2="30" stroke="#fff" stroke-opacity=".05"/><line x1="250" y1="80" x2="800" y2="80" stroke="#fff" stroke-opacity=".05"/><line x1="250" y1="130" x2="800" y2="130" stroke="#fff" stroke-opacity=".05"/><line x1="250" y1="180" x2="800" y2="180" stroke="#fff" stroke-opacity=".05"/><line x1="250" y1="230" x2="800" y2="230" stroke="#fff" stroke-opacity=".05"/><line x1="250" y1="280" x2="800" y2="280" stroke="#fff" stroke-opacity=".05"/><line x1="250" y1="330" x2="800" y2="330" stroke="#fff" stroke-opacity=".05"/><line x1="250" y1="380" x2="800" y2="380" stroke="#fff" stroke-opacity=".05"/><path d="M250,330 C420,330 430,90 600,90 S 780,90 790,90" fill="none" stroke="#ff4057" stroke-width="2" stroke-opacity=".7"/><path d="M250,330 H420 M600,90 H430" stroke="#fff" stroke-opacity=".3" stroke-dasharray="4 4"/><circle cx="420" cy="330" r="4" fill="#0f1014" stroke="#fff"/><circle cx="430" cy="90" r="4" fill="#0f1014" stroke="#fff"/><circle cx="248.9" cy="277.5" r="4.0" fill="#ff4057" fill-opacity="0.08"/><circle cx="277.7" cy="269.3" r="5.1" fill="#ff4057" fill-opacity="0.15"/><circle cx="303.3" cy="256.3" r="6.2" fill="#ff4057" fill-opacity="0.21"/><circle cx="326.2" cy="239.4" r="7.2" fill="#ff4057" fill-opacity="0.28"/><circle cx="347.1" cy="219.3" r="8.3" fill="#ff4057" fill-opacity="0.34"/><circle cx="366.5" cy="197.0" r="9.4" fill="#ff4057" fill-opacity="0.41"/><circle cx="385.0" cy="173.3" r="10.5" fill="#ff4057" fill-opacity="0.47"/><circle cx="403.1" cy="149.2" r="11.5" fill="#ff4057" fill-opacity="0.54"/><circle cx="421.5" cy="125.5" r="12.6" fill="#ff4057" fill-opacity="0.60"/><circle cx="440.8" cy="103.0" r="13.7" fill="#ff4057" fill-opacity="0.67"/><circle cx="461.5" cy="82.6" r="14.8" fill="#ff4057" fill-opacity="0.73"/><circle cx="484.1" cy="65.3" r="15.8" fill="#ff4057" fill-opacity="0.80"/><circle cx="509.4" cy="51.8" r="16.9" fill="#ff4057" fill-opacity="0.86"/><circle cx="537.8" cy="43.1" r="18.0" fill="#ff4057" fill-opacity="0.93"/><line x1="250" y1="372" x2="790" y2="372" stroke="#fff" stroke-opacity=".25"/><line x1="250" y1="330" x2="250" y2="372" stroke="#fff" stroke-opacity=".15" stroke-dasharray="2 4"/><rect x="244" y="324" width="12" height="12" transform="rotate(45 250 330)" fill="#ff4057"/><rect x="245" y="367" width="10" height="10" transform="rotate(45 250 372)" fill="#fff"/><line x1="425" y1="210" x2="425" y2="372" stroke="#fff" stroke-opacity=".15" stroke-dasharray="2 4"/><rect x="419" y="204" width="12" height="12" transform="rotate(45 425 210)" fill="#ff4057"/><rect x="420" y="367" width="10" height="10" transform="rotate(45 425 372)" fill="#fff"/><line x1="600" y1="90" x2="600" y2="372" stroke="#fff" stroke-opacity=".15" stroke-dasharray="2 4"/><rect x="594" y="84" width="12" height="12" transform="rotate(45 600 90)" fill="#ff4057"/><rect x="595" y="367" width="10" height="10" transform="rotate(45 600 372)" fill="#fff"/></symbol><symbol id="art-sound-design-mix" viewBox="0 0 800 400"><defs><radialGradient id="g-sound-design-mix" cx="72%" cy="45%" r="65%"><stop offset="0" stop-color="#ff4057" stop-opacity=".30"/><stop offset="1" stop-color="#ff4057" stop-opacity="0"/></radialGradient></defs><rect width="800" height="400" fill="#0f1014"/><rect width="800" height="400" fill="url(#g-sound-design-mix)"/><line x1="240" y1="100" x2="800" y2="100" stroke="#fff" stroke-opacity="0.05"/><line x1="240" y1="200" x2="800" y2="200" stroke="#fff" stroke-opacity="0.14"/><line x1="240" y1="300" x2="800" y2="300" stroke="#fff" stroke-opacity="0.05"/><rect x="250.0" y="192.0" width="4.5" height="15.9" rx="2.2" fill="#ff4057" fill-opacity="0.60"/><rect x="258.1" y="189.3" width="4.5" height="21.5" rx="2.2" fill="#ff4057" fill-opacity="0.75"/><rect x="266.2" y="186.2" width="4.5" height="27.7" rx="2.2" fill="#ff4057" fill-opacity="0.87"/><rect x="274.3" y="183.1" width="4.5" height="33.7" rx="2.2" fill="#ff4057" fill-opacity="0.96"/><rect x="282.4" y="180.6" width="4.5" height="38.7" rx="2.2" fill="#ff4057" fill-opacity="0.99"/><rect x="290.5" y="179.1" width="4.5" height="41.7" rx="2.2" fill="#ff4057" fill-opacity="0.97"/><rect x="298.6" y="179.1" width="4.5" height="41.8" rx="2.2" fill="#ff4057" fill-opacity="0.90"/><rect x="306.7" y="180.8" width="4.5" height="38.3" rx="2.2" fill="#ff4057" fill-opacity="0.78"/><rect x="314.8" y="184.4" width="4.5" height="31.2" rx="2.2" fill="#ff4057" fill-opacity="0.63"/><rect x="322.9" y="189.5" width="4.5" height="21.0" rx="2.2" fill="#ff4057" fill-opacity="0.46"/><rect x="331.0" y="195.6" width="4.5" height="8.8" rx="2.2" fill="#ff4057" fill-opacity="0.31"/><rect x="339.1" y="190.1" width="4.5" height="19.9" rx="2.2" fill="#ff4057" fill-opacity="0.42"/><rect x="347.2" y="184.6" width="4.5" height="30.8" rx="2.2" fill="#ff4057" fill-opacity="0.51"/><rect x="355.3" y="180.9" width="4.5" height="38.2" rx="2.2" fill="#ff4057" fill-opacity="0.56"/><rect x="363.4" y="180.0" width="4.5" height="40.1" rx="2.2" fill="#ff4057" fill-opacity="0.55"/><rect x="371.5" y="182.2" width="4.5" height="35.6" rx="2.2" fill="#ff4057" fill-opacity="0.50"/><rect x="379.6" y="187.6" width="4.5" height="24.8" rx="2.2" fill="#ff4057" fill-opacity="0.41"/><rect x="387.7" y="195.5" width="4.5" height="9.0" rx="2.2" fill="#ff4057" fill-opacity="0.31"/><rect x="395.8" y="187.3" width="4.5" height="25.3" rx="2.2" fill="#ff4057" fill-opacity="0.40"/><rect x="403.9" y="178.6" width="4.5" height="42.9" rx="2.2" fill="#ff4057" fill-opacity="0.48"/><rect x="412.0" y="172.1" width="4.5" height="55.7" rx="2.2" fill="#ff4057" fill-opacity="0.54"/><rect x="420.1" y="169.9" width="4.5" height="60.1" rx="2.2" fill="#ff4057" fill-opacity="0.54"/><rect x="428.2" y="173.4" width="4.5" height="53.2" rx="2.2" fill="#ff4057" fill-opacity="0.50"/><rect x="436.3" y="183.3" width="4.5" height="33.4" rx="2.2" fill="#ff4057" fill-opacity="0.40"/><rect x="444.4" y="192.7" width="4.5" height="14.7" rx="2.2" fill="#ff4057" fill-opacity="0.33"/><rect x="452.5" y="171.7" width="4.5" height="56.6" rx="2.2" fill="#ff4057" fill-opacity="0.48"/><rect x="460.6" y="148.0" width="4.5" height="104.0" rx="2.2" fill="#ff4057" fill-opacity="0.64"/><rect x="468.7" y="124.4" width="4.5" height="151.2" rx="2.2" fill="#ff4057" fill-opacity="0.79"/><rect x="476.8" y="104.0" width="4.5" height="191.9" rx="2.2" fill="#ff4057" fill-opacity="0.91"/><rect x="484.9" y="89.8" width="4.5" height="220.4" rx="2.2" fill="#ff4057" fill-opacity="0.98"/><rect x="493.0" y="83.8" width="4.5" height="232.3" rx="2.2" fill="#ff4057" fill-opacity="1.00"/><rect x="501.1" y="87.3" width="4.5" height="225.5" rx="2.2" fill="#ff4057" fill-opacity="0.96"/><rect x="509.2" y="99.8" width="4.5" height="200.4" rx="2.2" fill="#ff4057" fill-opacity="0.87"/><rect x="517.3" y="119.9" width="4.5" height="160.2" rx="2.2" fill="#ff4057" fill-opacity="0.74"/><rect x="525.4" y="144.8" width="4.5" height="110.4" rx="2.2" fill="#ff4057" fill-opacity="0.59"/><rect x="533.5" y="171.1" width="4.5" height="57.9" rx="2.2" fill="#ff4057" fill-opacity="0.44"/><rect x="541.6" y="195.0" width="4.5" height="10.0" rx="2.2" fill="#ff4057" fill-opacity="0.31"/><rect x="549.7" y="178.5" width="4.5" height="42.9" rx="2.2" fill="#ff4057" fill-opacity="0.40"/><rect x="557.8" y="167.9" width="4.5" height="64.1" rx="2.2" fill="#ff4057" fill-opacity="0.46"/><rect x="565.9" y="166.3" width="4.5" height="67.5" rx="2.2" fill="#ff4057" fill-opacity="0.47"/><rect x="574.0" y="173.1" width="4.5" height="53.8" rx="2.2" fill="#ff4057" fill-opacity="0.43"/><rect x="582.1" y="186.6" width="4.5" height="26.7" rx="2.2" fill="#ff4057" fill-opacity="0.35"/><rect x="590.2" y="187.8" width="4.5" height="24.3" rx="2.2" fill="#ff4057" fill-opacity="0.35"/><rect x="598.3" y="169.7" width="4.5" height="60.6" rx="2.2" fill="#ff4057" fill-opacity="0.46"/><rect x="606.4" y="154.3" width="4.5" height="91.4" rx="2.2" fill="#ff4057" fill-opacity="0.55"/><rect x="614.5" y="144.4" width="4.5" height="111.2" rx="2.2" fill="#ff4057" fill-opacity="0.62"/><rect x="622.6" y="141.9" width="4.5" height="116.2" rx="2.2" fill="#ff4057" fill-opacity="0.65"/><rect x="630.7" y="147.3" width="4.5" height="105.4" rx="2.2" fill="#ff4057" fill-opacity="0.62"/><rect x="638.8" y="159.9" width="4.5" height="80.1" rx="2.2" fill="#ff4057" fill-opacity="0.55"/><rect x="646.9" y="178.1" width="4.5" height="43.8" rx="2.2" fill="#ff4057" fill-opacity="0.43"/><rect x="655.0" y="192.8" width="4.5" height="14.3" rx="2.2" fill="#ff4057" fill-opacity="0.32"/><rect x="663.1" y="171.7" width="4.5" height="56.7" rx="2.2" fill="#ff4057" fill-opacity="0.49"/><rect x="671.2" y="153.1" width="4.5" height="93.9" rx="2.2" fill="#ff4057" fill-opacity="0.66"/><rect x="679.3" y="139.2" width="4.5" height="121.6" rx="2.2" fill="#ff4057" fill-opacity="0.80"/><rect x="687.4" y="131.4" width="4.5" height="137.2" rx="2.2" fill="#ff4057" fill-opacity="0.91"/><rect x="695.5" y="130.0" width="4.5" height="140.0" rx="2.2" fill="#ff4057" fill-opacity="0.96"/><rect x="703.6" y="134.4" width="4.5" height="131.2" rx="2.2" fill="#ff4057" fill-opacity="0.96"/><rect x="711.7" y="143.4" width="4.5" height="113.2" rx="2.2" fill="#ff4057" fill-opacity="0.90"/><rect x="719.8" y="155.2" width="4.5" height="89.6" rx="2.2" fill="#ff4057" fill-opacity="0.81"/><rect x="727.9" y="167.9" width="4.5" height="64.1" rx="2.2" fill="#ff4057" fill-opacity="0.68"/><rect x="736.0" y="179.9" width="4.5" height="40.3" rx="2.2" fill="#ff4057" fill-opacity="0.53"/><rect x="744.1" y="189.7" width="4.5" height="20.7" rx="2.2" fill="#ff4057" fill-opacity="0.40"/><rect x="752.2" y="195.5" width="4.5" height="9.0" rx="2.2" fill="#ff4057" fill-opacity="0.31"/><rect x="760.3" y="191.8" width="4.5" height="16.4" rx="2.2" fill="#ff4057" fill-opacity="0.38"/><rect x="768.4" y="191.1" width="4.5" height="17.9" rx="2.2" fill="#ff4057" fill-opacity="0.40"/><rect x="776.5" y="192.6" width="4.5" height="14.8" rx="2.2" fill="#ff4057" fill-opacity="0.38"/><rect x="784.6" y="195.5" width="4.5" height="8.9" rx="2.2" fill="#ff4057" fill-opacity="0.31"/><rect x="792.7" y="193.0" width="4.5" height="14.0" rx="2.2" fill="#ff4057" fill-opacity="0.39"/><polyline points="250,200.0 258,207.7 266,214.7 274,220.4 282,224.2 290,225.9 298,225.3 306,222.4 314,217.6 322,211.1 330,203.7 338,195.9 346,188.5 354,182.1 362,177.3 370,174.6 378,174.1 386,175.9 394,179.9 402,185.7 410,192.7 418,200.4 426,208.1 434,215.0 442,220.6 450,224.4 458,226.0 466,225.2 474,222.2 482,217.2 490,210.7 498,203.2 506,195.5 514,188.1 522,181.8 530,177.1 538,174.5 546,174.1 554,176.1 562,180.2 570,186.0 578,193.2 586,200.9 594,208.5 602,215.4 610,220.9 618,224.5 626,226.0 634,225.1 642,222.0 650,216.9 658,210.3 666,202.8 674,195.0 682,187.7 690,181.5 698,176.9 706,174.4 714,174.2 722,176.3 730,180.5 738,186.4 746,193.6 754,201.3 762,208.9 770,215.7 778,221.2 786,224.7 794,226.0 802,225.0" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="1.2"/></symbol><symbol id="art-architecture-consulting" viewBox="0 0 800 400"><defs><radialGradient id="g-architecture-consulting" cx="72%" cy="45%" r="65%"><stop offset="0" stop-color="#3d7bff" stop-opacity=".30"/><stop offset="1" stop-color="#3d7bff" stop-opacity="0"/></radialGradient></defs><rect width="800" height="400" fill="#0f1014"/><rect width="800" height="400" fill="url(#g-architecture-consulting)"/><line x1="240" y1="20" x2="240" y2="390" stroke="#3d7bff" stroke-opacity=".09"/><line x1="280" y1="20" x2="280" y2="390" stroke="#3d7bff" stroke-opacity=".09"/><line x1="320" y1="20" x2="320" y2="390" stroke="#3d7bff" stroke-opacity=".09"/><line x1="360" y1="20" x2="360" y2="390" stroke="#3d7bff" stroke-opacity=".09"/><line x1="400" y1="20" x2="400" y2="390" stroke="#3d7bff" stroke-opacity=".09"/><line x1="440" y1="20" x2="440" y2="390" stroke="#3d7bff" stroke-opacity=".09"/><line x1="480" y1="20" x2="480" y2="390" stroke="#3d7bff" stroke-opacity=".09"/><line x1="520" y1="20" x2="520" y2="390" stroke="#3d7bff" stroke-opacity=".09"/><line x1="560" y1="20" x2="560" y2="390" stroke="#3d7bff" stroke-opacity=".09"/><line x1="600" y1="20" x2="600" y2="390" stroke="#3d7bff" stroke-opacity=".09"/><line x1="640" y1="20" x2="640" y2="390" stroke="#3d7bff" stroke-opacity=".09"/><line x1="680" y1="20" x2="680" y2="390" stroke="#3d7bff" stroke-opacity=".09"/><line x1="720" y1="20" x2="720" y2="390" stroke="#3d7bff" stroke-opacity=".09"/><line x1="760" y1="20" x2="760" y2="390" stroke="#3d7bff" stroke-opacity=".09"/><line x1="240" y1="20" x2="800" y2="20" stroke="#3d7bff" stroke-opacity=".09"/><line x1="240" y1="60" x2="800" y2="60" stroke="#3d7bff" stroke-opacity=".09"/><line x1="240" y1="100" x2="800" y2="100" stroke="#3d7bff" stroke-opacity=".09"/><line x1="240" y1="140" x2="800" y2="140" stroke="#3d7bff" stroke-opacity=".09"/><line x1="240" y1="180" x2="800" y2="180" stroke="#3d7bff" stroke-opacity=".09"/><line x1="240" y1="220" x2="800" y2="220" stroke="#3d7bff" stroke-opacity=".09"/><line x1="240" y1="260" x2="800" y2="260" stroke="#3d7bff" stroke-opacity=".09"/><line x1="240" y1="300" x2="800" y2="300" stroke="#3d7bff" stroke-opacity=".09"/><line x1="240" y1="340" x2="800" y2="340" stroke="#3d7bff" stroke-opacity=".09"/><line x1="240" y1="380" x2="800" y2="380" stroke="#3d7bff" stroke-opacity=".09"/><line x1="240" y1="170" x2="800" y2="170" stroke="#3d7bff" stroke-opacity=".3" stroke-dasharray="6 5"/><line x1="240" y1="330" x2="800" y2="330" stroke="#3d7bff" stroke-opacity=".3" stroke-dasharray="6 5"/><line x1="250" y1="330" x2="790" y2="330" stroke="#3d7bff" stroke-width="2"/><line x1="260" y1="331" x2="250" y2="341" stroke="#3d7bff" stroke-opacity=".4"/><line x1="274" y1="331" x2="264" y2="341" stroke="#3d7bff" stroke-opacity=".4"/><line x1="288" y1="331" x2="278" y2="341" stroke="#3d7bff" stroke-opacity=".4"/><line x1="302" y1="331" x2="292" y2="341" stroke="#3d7bff" stroke-opacity=".4"/><line x1="316" y1="331" x2="306" y2="341" stroke="#3d7bff" stroke-opacity=".4"/><line x1="330" y1="331" x2="320" y2="341" stroke="#3d7bff" stroke-opacity=".4"/><line x1="344" y1="331" x2="334" y2="341" stroke="#3d7bff" stroke-opacity=".4"/><line x1="358" y1="331" x2="348" y2="341" stroke="#3d7bff" stroke-opacity=".4"/><line x1="372" y1="331" x2="362" y2="341" stroke="#3d7bff" stroke-opacity=".4"/><line x1="386" y1="331" x2="376" y2="341" stroke="#3d7bff" stroke-opacity=".4"/><line x1="400" y1="331" x2="390" y2="341" stroke="#3d7bff" stroke-opacity=".4"/><line x1="414" y1="331" x2="404" y2="341" stroke="#3d7bff" stroke-opacity=".4"/><line x1="428" y1="331" x2="418" y2="341" stroke="#3d7bff" stroke-opacity=".4"/><line x1="442" y1="331" x2="432" y2="341" stroke="#3d7bff" stroke-opacity=".4"/><line x1="456" y1="331" x2="446" y2="341" stroke="#3d7bff" stroke-opacity=".4"/><line x1="470" y1="331" x2="460" y2="341" stroke="#3d7bff" stroke-opacity=".4"/><line x1="484" y1="331" x2="474" y2="341" stroke="#3d7bff" stroke-opacity=".4"/><line x1="498" y1="331" x2="488" y2="341" stroke="#3d7bff" stroke-opacity=".4"/><line x1="512" y1="331" x2="502" y2="341" stroke="#3d7bff" stroke-opacity=".4"/><line x1="526" y1="331" x2="516" y2="341" stroke="#3d7bff" stroke-opacity=".4"/><line x1="540" y1="331" x2="530" y2="341" stroke="#3d7bff" stroke-opacity=".4"/><line x1="554" y1="331" x2="544" y2="341" stroke="#3d7bff" stroke-opacity=".4"/><line x1="568" y1="331" x2="558" y2="341" stroke="#3d7bff" stroke-opacity=".4"/><line x1="582" y1="331" x2="572" y2="341" stroke="#3d7bff" stroke-opacity=".4"/><line x1="596" y1="331" x2="586" y2="341" stroke="#3d7bff" stroke-opacity=".4"/><line x1="610" y1="331" x2="600" y2="341" stroke="#3d7bff" stroke-opacity=".4"/><line x1="624" y1="331" x2="614" y2="341" stroke="#3d7bff" stroke-opacity=".4"/><line x1="638" y1="331" x2="628" y2="341" stroke="#3d7bff" stroke-opacity=".4"/><line x1="652" y1="331" x2="642" y2="341" stroke="#3d7bff" stroke-opacity=".4"/><line x1="666" y1="331" x2="656" y2="341" stroke="#3d7bff" stroke-opacity=".4"/><line x1="680" y1="331" x2="670" y2="341" stroke="#3d7bff" stroke-opacity=".4"/><line x1="694" y1="331" x2="684" y2="341" stroke="#3d7bff" stroke-opacity=".4"/><line x1="708" y1="331" x2="698" y2="341" stroke="#3d7bff" stroke-opacity=".4"/><line x1="722" y1="331" x2="712" y2="341" stroke="#3d7bff" stroke-opacity=".4"/><line x1="736" y1="331" x2="726" y2="341" stroke="#3d7bff" stroke-opacity=".4"/><line x1="750" y1="331" x2="740" y2="341" stroke="#3d7bff" stroke-opacity=".4"/><line x1="764" y1="331" x2="754" y2="341" stroke="#3d7bff" stroke-opacity=".4"/><line x1="778" y1="331" x2="768" y2="341" stroke="#3d7bff" stroke-opacity=".4"/><rect x="330" y="170" width="230" height="160" stroke="#3d7bff" stroke-width="1.6" fill="#3d7bff" fill-opacity=".07"/><rect x="312" y="164" width="266" height="6" fill="#3d7bff" fill-opacity=".6"/><rect x="450" y="96" width="170" height="68" stroke="#3d7bff" stroke-width="1.6" fill="#3d7bff" fill-opacity=".07"/><rect x="436" y="90" width="198" height="6" fill="#3d7bff" fill-opacity=".6"/><rect x="346" y="186" width="38" height="52" stroke="#3d7bff" fill="#3d7bff" fill-opacity=".16"/><rect x="346" y="252" width="38" height="78" stroke="#3d7bff" fill="#3d7bff" fill-opacity=".16"/><rect x="398" y="186" width="38" height="52" stroke="#3d7bff" fill="#3d7bff" fill-opacity=".16"/><rect x="398" y="252" width="38" height="78" stroke="#3d7bff" fill="#3d7bff" fill-opacity=".16"/><rect x="450" y="186" width="38" height="52" stroke="#3d7bff" fill="#3d7bff" fill-opacity=".16"/><rect x="450" y="252" width="38" height="78" stroke="#3d7bff" fill="#3d7bff" fill-opacity=".16"/><rect x="502" y="186" width="38" height="52" stroke="#3d7bff" fill="#3d7bff" fill-opacity=".16"/><rect x="502" y="252" width="38" height="78" stroke="#3d7bff" fill="#3d7bff" fill-opacity=".16"/><rect x="466" y="110" width="40" height="40" stroke="#3d7bff" fill="#3d7bff" fill-opacity=".16"/><rect x="518" y="110" width="40" height="40" stroke="#3d7bff" fill="#3d7bff" fill-opacity=".16"/><rect x="570" y="110" width="40" height="40" stroke="#3d7bff" fill="#3d7bff" fill-opacity=".16"/><line x1="330" y1="356" x2="560" y2="356" stroke="#3d7bff"/><line x1="330" y1="350" x2="330" y2="362" stroke="#3d7bff"/><line x1="560" y1="350" x2="560" y2="362" stroke="#3d7bff"/><text x="445" y="350" text-anchor="middle" font-size="11" font-family="monospace" fill="#3d7bff">12 400</text><line x1="672" y1="90" x2="672" y2="330" stroke="#3d7bff"/><line x1="666" y1="90" x2="678" y2="90" stroke="#3d7bff"/><line x1="666" y1="330" x2="678" y2="330" stroke="#3d7bff"/><text x="684" y="214" font-size="11" font-family="monospace" fill="#3d7bff">9 600</text><circle cx="720" cy="80" r="40" fill="none" stroke="#3d7bff" stroke-opacity=".4" stroke-dasharray="4 4"/><line x1="670" y1="80" x2="770" y2="80" stroke="#3d7bff" stroke-opacity=".3"/><line x1="720" y1="30" x2="720" y2="130" stroke="#3d7bff" stroke-opacity=".3"/></symbol><symbol id="art-project-management" viewBox="0 0 800 400"><defs><radialGradient id="g-project-management" cx="72%" cy="45%" r="65%"><stop offset="0" stop-color="#2fe38f" stop-opacity=".30"/><stop offset="1" stop-color="#2fe38f" stop-opacity="0"/></radialGradient></defs><rect width="800" height="400" fill="#0f1014"/><rect width="800" height="400" fill="url(#g-project-management)"/><line x1="250" y1="50" x2="250" y2="370" stroke="#fff" stroke-opacity=".06"/><text x="255" y="44" font-size="10" font-family="sans-serif" fill="#fff" fill-opacity=".35">W1</text><line x1="308" y1="50" x2="308" y2="370" stroke="#fff" stroke-opacity=".06"/><text x="313" y="44" font-size="10" font-family="sans-serif" fill="#fff" fill-opacity=".35">W2</text><line x1="366" y1="50" x2="366" y2="370" stroke="#fff" stroke-opacity=".06"/><text x="371" y="44" font-size="10" font-family="sans-serif" fill="#fff" fill-opacity=".35">W3</text><line x1="424" y1="50" x2="424" y2="370" stroke="#fff" stroke-opacity=".06"/><text x="429" y="44" font-size="10" font-family="sans-serif" fill="#fff" fill-opacity=".35">W4</text><line x1="482" y1="50" x2="482" y2="370" stroke="#fff" stroke-opacity=".06"/><text x="487" y="44" font-size="10" font-family="sans-serif" fill="#fff" fill-opacity=".35">W5</text><line x1="540" y1="50" x2="540" y2="370" stroke="#fff" stroke-opacity=".06"/><text x="545" y="44" font-size="10" font-family="sans-serif" fill="#fff" fill-opacity=".35">W6</text><line x1="598" y1="50" x2="598" y2="370" stroke="#fff" stroke-opacity=".06"/><text x="603" y="44" font-size="10" font-family="sans-serif" fill="#fff" fill-opacity=".35">W7</text><line x1="656" y1="50" x2="656" y2="370" stroke="#fff" stroke-opacity=".06"/><text x="661" y="44" font-size="10" font-family="sans-serif" fill="#fff" fill-opacity=".35">W8</text><line x1="714" y1="50" x2="714" y2="370" stroke="#fff" stroke-opacity=".06"/><text x="719" y="44" font-size="10" font-family="sans-serif" fill="#fff" fill-opacity=".35">W9</text><line x1="772" y1="50" x2="772" y2="370" stroke="#fff" stroke-opacity=".06"/><text x="777" y="44" font-size="10" font-family="sans-serif" fill="#fff" fill-opacity=".35">W10</text><rect x="250" y="72" width="70" height="24" rx="12" fill="#2fe38f" fill-opacity=".18" stroke="#2fe38f"/><rect x="250" y="72" width="70" height="24" rx="12" fill="#2fe38f"/><path d="M320,84 h7 V130 h7" fill="none" stroke="#fff" stroke-opacity=".45"/><rect x="334" y="118" width="90" height="24" rx="12" fill="#2fe38f" fill-opacity=".18" stroke="#2fe38f"/><rect x="334" y="118" width="90" height="24" rx="12" fill="#2fe38f"/><path d="M424,130 h7 V176 h7" fill="none" stroke="#fff" stroke-opacity=".45"/><rect x="438" y="164" width="80" height="24" rx="12" fill="#2fe38f" fill-opacity=".18" stroke="#2fe38f"/><rect x="438" y="164" width="56" height="24" rx="12" fill="#2fe38f"/><path d="M518,176 h7 V222 h7" fill="none" stroke="#fff" stroke-opacity=".45"/><rect x="532" y="210" width="100" height="24" rx="12" fill="#2fe38f" fill-opacity=".18" stroke="#2fe38f"/><rect x="532" y="210" width="40" height="24" rx="12" fill="#2fe38f"/><path d="M632,222 h7 V268 h7" fill="none" stroke="#fff" stroke-opacity=".45"/><rect x="646" y="256" width="70" height="24" rx="12" fill="#2fe38f" fill-opacity=".18" stroke="#2fe38f"/><path d="M716,268 h7 V314 h7" fill="none" stroke="#fff" stroke-opacity=".45"/><rect x="730" y="302" width="56" height="24" rx="12" fill="#2fe38f" fill-opacity=".18" stroke="#2fe38f"/><rect x="327" y="347" width="14" height="14" transform="rotate(45 334 354)" fill="#2fe38f"/><rect x="525" y="347" width="14" height="14" transform="rotate(45 532 354)" fill="#2fe38f"/><rect x="779" y="347" width="14" height="14" transform="rotate(45 786 354)" fill="#2fe38f"/><line x1="560" y1="40" x2="560" y2="372" stroke="#fff" stroke-opacity=".6" stroke-dasharray="5 5"/></symbol></svg>
 
-  <!-- Navigation -->
-  <header class="fixed top-0 w-full z-50 mix-blend-difference">
-    <div class="px-6 md:px-10 h-16 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-2.5 font-display font-extrabold text-lg tracking-tight text-white">
-        <span class="relative block w-6 h-6" aria-hidden="true" style="isolation:isolate">
-          <i class="absolute rounded-full bg-cr" style="width:14px;height:14px;left:0;top:0;mix-blend-mode:screen"></i>
-          <i class="absolute rounded-full bg-cg" style="width:14px;height:14px;right:0;top:0;mix-blend-mode:screen"></i>
-          <i class="absolute rounded-full bg-cb" style="width:14px;height:14px;left:5px;bottom:0;mix-blend-mode:screen"></i>
-        </span>
-        CHROMA3<sup class="text-[.6rem] font-medium ml-0.5">®</sup>
-      </a>
-      <button id="menu-btn" class="eyebrow text-white py-2 pl-6 flex items-center gap-3" aria-label="Open menu" aria-expanded="false" aria-controls="menu-overlay">
-        <span id="menu-label">Menu</span>
-        <span class="block w-6"><span class="block h-px bg-white mb-1.5"></span><span class="block h-px bg-white"></span></span>
+  <!-- Wordmark: huge in the hero, shrinks into the logo on scroll -->
+  <a href="#top" id="mark" class="mark" aria-label="CHROMA3, back to top">CHROMA3<sup>®</sup></a>
+
+  <header class="fixed top-0 right-0 z-50 mix-blend-difference">
+    <div class="px-6 md:px-10 h-16 flex items-center">
+      <button id="menu-btn" class="eyebrow !text-white py-2 pl-6 flex items-center gap-3" aria-label="Open menu" aria-expanded="false" aria-controls="menu-overlay">
+        Menu <span class="block w-6"><span class="block h-px bg-white mb-1.5"></span><span class="block h-px bg-white"></span></span>
       </button>
     </div>
   </header>
@@ -159,88 +127,158 @@
     <div class="px-6 md:px-10 py-6 flex justify-between eyebrow"><a href="mailto:azwina@chroma3.me" class="hover:text-paper">azwina@chroma3.me</a><span>© 2026</span></div>
   </div>
 
-  <!-- Hero -->
-  <section class="pt-28 md:pt-32 pb-10 px-6 md:px-10 max-w-[90rem] mx-auto">
-    <div class="flex items-start justify-between gap-6 eyebrow">
-      <p class="max-w-[16rem] leading-relaxed">A creative &amp; advisory studio. Film, motion, architecture and delivery.</p>
-      <p class="hidden sm:flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-cg animate-pulse"></span>Got a project? Let's work.</p>
-      <p>© 2026</p>
-    </div>
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero px-6 md:px-10" id="hero">
+      <p class="relative z-10 pt-6 pr-20 md:pr-0 max-w-[21rem] text-[15px] leading-snug text-mute" id="hero-intro"><strong class="text-paper font-semibold">CHROMA3®</strong> is a creative and advisory studio. We make films and motion design, advise on architecture, and manage projects from the first brief to handover.</p>
+      <div class="stack" id="stack" aria-hidden="true"><div class="hcard"><img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?q=80&w=1200&auto=format&fit=crop" alt="" /></div><div class="hcard"><svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice"><use href="#art-architecture-consulting"/></svg></div><div class="hcard"><img src="https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?q=80&w=1200&auto=format&fit=crop" alt="" /></div><div class="hcard"><svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice"><use href="#art-motion-design-vfx"/></svg></div></div>
+      <p class="hidden md:block absolute right-6 md:right-10 bottom-8 font-display font-semibold text-xl md:text-3xl tracking-tight" id="hero-c">© 2026</p>
+      <span id="mark-slot" class="absolute left-6 md:left-10 bottom-6 md:bottom-8" aria-hidden="true"></span>
+    </section>
 
-    <div class="relative mt-10 md:mt-16 isolate" id="hero-mark">
-      <div class="wm-glow" aria-hidden="true"><i class="r"></i><i class="g"></i><i class="b"></i></div>
-      <h1 class="wm-wrap relative z-10"><span class="wordmark" aria-label="CHROMA3"><span class="sr-only">CHROMA3</span><span aria-hidden="true"><span class="wm-letter" style="animation-delay:.05s">C</span><span class="wm-letter" style="animation-delay:.10s">H</span><span class="wm-letter" style="animation-delay:.15s">R</span><span class="wm-letter" style="animation-delay:.20s">O</span><span class="wm-letter" style="animation-delay:.25s">M</span><span class="wm-letter" style="animation-delay:.30s">A</span><span class="wm-letter" style="animation-delay:.35s">3</span></span><sup>®</sup></span></h1>
-    </div>
+    <!-- Statement -->
+    <section class="px-6 md:px-10 pt-32 md:pt-48 pb-24 max-w-[90rem] mx-auto">
+      <p id="statement" class="statement font-display font-semibold tracking-[-.035em] leading-[1.08] text-[clamp(2rem,4.6vw,4.4rem)] text-center max-w-6xl mx-auto">CHROMA3® brings film, motion and the built environment together, turning a brief into work that is clear, crafted and delivered.</p>
+    </section>
 
-    <div class="relative z-10 mt-10 md:mt-16 grid md:grid-cols-[1fr_auto] gap-8 items-end">
-      <p class="font-display text-2xl md:text-4xl font-bold tracking-tight max-w-3xl leading-[1.1]">From the first frame to the final build.</p>
-      <div class="flex flex-wrap gap-3 text-sm">
-        <a href="#reel" class="px-5 py-3 rounded-full bg-paper text-ink font-medium hover:bg-white transition">Watch the showreel</a>
-        <a href="#consulting" class="px-5 py-3 rounded-full border border-line text-paper hover:border-mute transition">Architecture &amp; project management</a>
+    <!-- Prose -->
+    <section class="px-6 md:px-10 pb-32 md:pb-48">
+      <div class="max-w-xl mx-auto space-y-6 text-mute leading-relaxed up">
+        <p>At CHROMA3 we keep the process clear and focused. One small team carries a project from the first brief to the final file or the final handover, so nothing is lost between hand-offs and every decision has an owner.</p>
+        <p>The studio side cuts, animates and mixes. The advisory side reviews designs, guides approvals and runs the programme. Some clients need one; many need both, on one engagement with one point of contact.</p>
       </div>
-    </div>
+    </section>
 
-    <div class="relative z-10">
-    <!-- Three disciplines -->
-    <div class="mt-20 grid md:grid-cols-3 border-t border-line reveal">
-      <a href="#work" class="group py-7 md:pr-8 md:border-r border-line">
-        <span class="flex items-center gap-2 text-sm text-mute"><span class="w-2.5 h-2.5 rounded-full bg-cr"></span>Studio</span>
-        <span class="block font-display text-xl font-bold mt-2 group-hover:text-cr transition">Video &amp; motion</span>
-        <span class="block text-sm text-mute mt-1">Editing, motion design, VFX, and sound.</span>
-      </a>
-      <a href="architecture-consulting.html" class="group py-7 md:px-8 md:border-r border-line border-t md:border-t-0">
-        <span class="flex items-center gap-2 text-sm text-mute"><span class="w-2.5 h-2.5 rounded-full bg-cb"></span>Advisory</span>
-        <span class="block font-display text-xl font-bold mt-2 group-hover:text-cb transition">Architecture consulting</span>
-        <span class="block text-sm text-mute mt-1">Independent design guidance and visualisation.</span>
-      </a>
-      <a href="project-management.html" class="group py-7 md:pl-8 border-t md:border-t-0 border-line">
-        <span class="flex items-center gap-2 text-sm text-mute"><span class="w-2.5 h-2.5 rounded-full bg-cg"></span>Delivery</span>
-        <span class="block font-display text-xl font-bold mt-2 group-hover:text-cg transition">Project management</span>
-        <span class="block text-sm text-mute mt-1">Scope, schedule, budget, and coordination.</span>
-      </a>
-    </div>
-  </div>
-  </section>
-
-  <!-- Marquee -->
-  <div class="marquee mb-24 md:mb-32" aria-hidden="true"><div class="marquee-track"><span>Video editing<b class="bg-cr"></b></span><span>Motion design<b class="bg-cr"></b></span><span>VFX<b class="bg-cr"></b></span><span>Sound design<b class="bg-cr"></b></span><span>Architecture consulting<b class="bg-cb"></b></span><span>Visualisation<b class="bg-cb"></b></span><span>Project management<b class="bg-cg"></b></span><span>Delivery<b class="bg-cg"></b></span><span>Video editing<b class="bg-cr"></b></span><span>Motion design<b class="bg-cr"></b></span><span>VFX<b class="bg-cr"></b></span><span>Sound design<b class="bg-cr"></b></span><span>Architecture consulting<b class="bg-cb"></b></span><span>Visualisation<b class="bg-cb"></b></span><span>Project management<b class="bg-cg"></b></span><span>Delivery<b class="bg-cg"></b></span></div></div>
-
-  <!-- Statement -->
-  <section class="px-6 md:px-10 max-w-[90rem] mx-auto mb-28 md:mb-40">
-    <p class="eyebrow mb-6">(Studio)</p>
-    <p class="statement font-display font-bold tracking-tight leading-[1.08] text-3xl md:text-5xl lg:text-6xl" id="statement">We make films and motion design, advise on architecture, and manage projects from the first brief to handover. One small team, one clear line from idea to finished work.</p>
-  </section>
-
-  <!-- Showreel (YouTube: ihfukjl8ANg) -->
-  <section id="reel" class="px-6 md:px-10 max-w-[90rem] mx-auto mb-28 scroll-mt-20">
-    <div id="reel-container" onclick="playShowreel()" class="relative aspect-video w-full rounded-2xl overflow-hidden bg-panel border border-line group cursor-pointer shadow-2xl" role="button" tabindex="0" aria-label="Play showreel" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();playShowreel();}">
-      <div class="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-t from-black/80 via-black/30 to-transparent z-10">
-        <div class="w-20 h-20 rounded-full bg-white/10 backdrop-blur-md border border-white/25 flex items-center justify-center group-hover:scale-110 group-hover:bg-cr transition duration-300">
-          <svg class="w-8 h-8 text-white ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+    <!-- Frames in motion -->
+    <section id="reel" class="motion-wrap">
+      <div class="motion-sticky">
+        <h2 class="motion-word">Frames in motion.</h2>
+        <div class="motion-word motion-ghost" aria-hidden="true">Frames in motion.</div>
+      <div class="reel-card" id="reel-card">
+        <div id="reel-container" onclick="playShowreel()" role="button" tabindex="0" aria-label="Play showreel" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();playShowreel();}"
+             class="relative aspect-video w-full overflow-hidden bg-panel group cursor-pointer shadow-2xl rounded-[4px]">
+          <img src="https://i.ytimg.com/vi/ihfukjl8ANg/maxresdefault.jpg" onerror="this.src='https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1200&auto=format&fit=crop'" alt="Showreel cover" class="w-full h-full object-cover group-hover:scale-105 transition duration-700" />
+          <span class="absolute inset-0 flex items-center justify-center"><span class="w-20 h-20 md:w-24 md:h-24 rounded-full bg-ink flex items-center justify-center group-hover:scale-110 transition duration-300"><svg class="w-8 h-8 text-paper ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span>
         </div>
-        <span class="mt-4 text-sm font-medium text-paper/80">Play showreel</span>
       </div>
-      <img src="https://i.ytimg.com/vi/ihfukjl8ANg/maxresdefault.jpg" onerror="this.src='https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1600&auto=format&fit=crop'" alt="Showreel cover" class="w-full h-full object-cover opacity-60 group-hover:scale-105 transition duration-700" />
-    </div>
-  </section>
+      </div>
+    </section>
 
-  <!-- Selected Work -->
-  <section id="work" class="px-6 md:px-10 max-w-[90rem] mx-auto mb-28 scroll-mt-20">
-    <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-5">
-      <div>
-        <p class="eyebrow mb-3">(Work)</p><h2 class="font-display text-4xl md:text-6xl font-extrabold tracking-tight">Selected work</h2>
-        <p class="text-mute mt-2">Commercial edits, VFX compositing, and motion graphics.</p>
+    <!-- Capabilities -->
+    <section id="services" class="px-6 md:px-10 max-w-[90rem] mx-auto pt-24 pb-24">
+      <div class="grid md:grid-cols-[.8fr_2fr] gap-10">
+        <div class="md:sticky md:top-24 self-start md:h-[calc(100vh-8rem)] flex flex-col justify-between">
+          <h2 class="font-display text-2xl font-semibold tracking-tight">Our capabilities</h2>
+          <div class="hidden md:block">
+            <p class="text-mute text-sm max-w-[16rem]">Film, motion, sound, architecture and delivery. Pick one, or combine them.</p>
+            <a href="#contact" class="mt-6 inline-flex items-center gap-3 font-display text-xl font-semibold">Get started <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <div>
+        <a href="video-editing.html" class="svc group block py-16 md:py-24 border-t border-line first:border-t-0">
+          <div class="flex gap-6 md:gap-10">
+            <span class="svc-letter">A/</span>
+            <div>
+              <p class="eyebrow mb-4 flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-cr"></span>Video Editing</p>
+              <h3 class="svc-text">We cut raw footage into stories that hold attention from the first frame to the last.</h3>
+              <div class="mt-8 flex flex-wrap gap-2.5"><span class="pill">Narrative assembly</span><span class="pill">Commercial pacing</span><span class="pill">Colour grading</span><span class="pill">Multi-cam sync</span><span class="pill">Social cutdowns</span></div>
+              <span class="mt-8 inline-flex items-center gap-2 text-sm text-mute group-hover:text-paper transition">View service <span aria-hidden="true">→</span></span>
+            </div>
+          </div>
+        </a>
+        <a href="motion-design-vfx.html" class="svc group block py-16 md:py-24 border-t border-line first:border-t-0">
+          <div class="flex gap-6 md:gap-10">
+            <span class="svc-letter">B/</span>
+            <div>
+              <p class="eyebrow mb-4 flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-cr"></span>Motion Design &amp; VFX</p>
+              <h3 class="svc-text">We build motion that explains, sells and surprises, from kinetic type to full compositing.</h3>
+              <div class="mt-8 flex flex-wrap gap-2.5"><span class="pill">Kinetic typography</span><span class="pill">2D/3D compositing</span><span class="pill">Rotoscoping</span><span class="pill">Particle effects</span><span class="pill">Title sequences</span></div>
+              <span class="mt-8 inline-flex items-center gap-2 text-sm text-mute group-hover:text-paper transition">View service <span aria-hidden="true">→</span></span>
+            </div>
+          </div>
+        </a>
+        <a href="sound-design-mix.html" class="svc group block py-16 md:py-24 border-t border-line first:border-t-0">
+          <div class="flex gap-6 md:gap-10">
+            <span class="svc-letter">C/</span>
+            <div>
+              <p class="eyebrow mb-4 flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-cr"></span>Sound Design &amp; Mix</p>
+              <h3 class="svc-text">We layer sound that drives the picture and keeps people watching to the end.</h3>
+              <div class="mt-8 flex flex-wrap gap-2.5"><span class="pill">Bespoke SFX</span><span class="pill">Music mastering</span><span class="pill">Stem mixing</span><span class="pill">Final mix</span></div>
+              <span class="mt-8 inline-flex items-center gap-2 text-sm text-mute group-hover:text-paper transition">View service <span aria-hidden="true">→</span></span>
+            </div>
+          </div>
+        </a>
+        <a href="architecture-consulting.html" class="svc group block py-16 md:py-24 border-t border-line first:border-t-0">
+          <div class="flex gap-6 md:gap-10">
+            <span class="svc-letter">D/</span>
+            <div>
+              <p class="eyebrow mb-4 flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-cb"></span>Architecture Consulting</p>
+              <h3 class="svc-text">We give an independent second opinion on your design, from first sketch to submission.</h3>
+              <div class="mt-8 flex flex-wrap gap-2.5"><span class="pill">Concept &amp; feasibility</span><span class="pill">Design development</span><span class="pill">Planning &amp; approvals</span><span class="pill">Architectural visualisation</span></div>
+              <span class="mt-8 inline-flex items-center gap-2 text-sm text-mute group-hover:text-paper transition">View service <span aria-hidden="true">→</span></span>
+            </div>
+          </div>
+        </a>
+        <a href="project-management.html" class="svc group block py-16 md:py-24 border-t border-line first:border-t-0">
+          <div class="flex gap-6 md:gap-10">
+            <span class="svc-letter">E/</span>
+            <div>
+              <p class="eyebrow mb-4 flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-cg"></span>Project Management</p>
+              <h3 class="svc-text">We keep scope, schedule and budget moving together, under one accountable lead.</h3>
+              <div class="mt-8 flex flex-wrap gap-2.5"><span class="pill">Scope, schedule &amp; budget</span><span class="pill">Contractor coordination</span><span class="pill">Risk &amp; change control</span><span class="pill">Reporting &amp; handover</span></div>
+              <span class="mt-8 inline-flex items-center gap-2 text-sm text-mute group-hover:text-paper transition">View service <span aria-hidden="true">→</span></span>
+            </div>
+          </div>
+        </a>
+        </div>
       </div>
-      <div class="flex flex-wrap gap-2 text-xs">
-        <button onclick="filterProjects('all', event)" aria-pressed="true" class="filter-btn px-4 py-2 rounded-full font-medium transition">All</button>
-        <button onclick="filterProjects('motion', event)" aria-pressed="false" class="filter-btn px-4 py-2 rounded-full transition">Motion &amp; VFX</button>
-        <button onclick="filterProjects('edit', event)" aria-pressed="false" class="filter-btn px-4 py-2 rounded-full transition">Commercial Edit</button>
-        <button onclick="filterProjects('social', event)" aria-pressed="false" class="filter-btn px-4 py-2 rounded-full transition">Short-Form</button>
-      </div>
-    </div>
+    </section>
 
-    <div id="project-grid" class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-12">
-      <article class="project-card group reveal" data-category="motion">
+    <!-- In numbers -->
+    <section id="numbers" class="px-6 md:px-10 max-w-[90rem] mx-auto py-24">
+      <h2 class="font-display font-bold tracking-[-.06em] leading-[.86] text-[clamp(3.4rem,11vw,11rem)] mb-12 up">CHROMA3®<br>in numbers</h2>
+      <div class="num-row grid md:grid-cols-2 gap-10 items-center py-16 md:py-20 border-t border-line">
+        <div>
+          <h3 class="font-display text-4xl md:text-6xl font-semibold tracking-tight leading-[1]">4 Steps in every engagement</h3>
+          <p class="text-mute mt-6 max-w-md leading-relaxed">Brief, plan, deliver, handover. The same clear path whether we are cutting a film or delivering a building.</p>
+          <a href="#process" class="mt-8 inline-flex items-center gap-3 px-5 py-3 rounded-full bg-paper text-ink text-sm font-medium hover:bg-white transition">See the process <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="flex md:justify-end"><span class="clip-num" style="background-image:url('https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?q=80&w=1200&auto=format&fit=crop')">4</span></div>
+      </div>
+      <div class="num-row grid md:grid-cols-2 gap-10 items-center py-16 md:py-20 border-t border-line">
+        <div>
+          <h3 class="font-display text-4xl md:text-6xl font-semibold tracking-tight leading-[1]">3 Aspect ratios delivered</h3>
+          <p class="text-mute mt-6 max-w-md leading-relaxed">16:9, 1:1 and 9:16 from one edit, so the same story works on every screen and platform.</p>
+          <a href="#work" class="mt-8 inline-flex items-center gap-3 px-5 py-3 rounded-full bg-paper text-ink text-sm font-medium hover:bg-white transition">See the work <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="flex md:justify-end"><span class="clip-num" style="background-image:url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=1200&auto=format&fit=crop')">3</span></div>
+      </div>
+      <div class="num-row grid md:grid-cols-2 gap-10 items-center py-16 md:py-20 border-t border-line">
+        <div>
+          <h3 class="font-display text-4xl md:text-6xl font-semibold tracking-tight leading-[1]">2 Editing suites</h3>
+          <p class="text-mute mt-6 max-w-md leading-relaxed">Premiere Pro and DaVinci Resolve, chosen to fit your pipeline rather than ours. After Effects for motion.</p>
+          <a href="video-editing.html" class="mt-8 inline-flex items-center gap-3 px-5 py-3 rounded-full bg-paper text-ink text-sm font-medium hover:bg-white transition">Video editing <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="flex md:justify-end"><span class="clip-num" style="background-image:url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1200&auto=format&fit=crop')">2</span></div>
+      </div>
+    </section>
+
+    <!-- Selected work -->
+    <section id="work" class="px-6 md:px-10 max-w-[90rem] mx-auto py-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-5">
+        <div>
+          <h2 class="font-display font-bold tracking-[-.06em] leading-[.86] text-[clamp(3rem,8vw,8rem)]">Selected work</h2>
+          <p class="text-mute mt-4">Commercial edits, VFX compositing, and motion graphics.</p>
+        </div>
+        <div class="flex flex-wrap gap-2 text-xs">
+          <button onclick="filterProjects('all', event)" aria-pressed="true" class="filter-btn px-4 py-2 rounded-full font-medium transition">All</button>
+          <button onclick="filterProjects('motion', event)" aria-pressed="false" class="filter-btn px-4 py-2 rounded-full transition">Motion &amp; VFX</button>
+          <button onclick="filterProjects('edit', event)" aria-pressed="false" class="filter-btn px-4 py-2 rounded-full transition">Commercial Edit</button>
+          <button onclick="filterProjects('social', event)" aria-pressed="false" class="filter-btn px-4 py-2 rounded-full transition">Short-Form</button>
+        </div>
+      </div>
+      <div id="project-grid" class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-12">
+      <article class="project-card group" data-category="motion">
         <div class="thumb aspect-[4/3] relative overflow-hidden rounded-xl bg-panel">
           <img src="https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?q=80&w=1000&auto=format&fit=crop" alt="Brand campaign visuals" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
           <span class="absolute bottom-4 left-4 px-3 py-1 rounded-full bg-black/70 backdrop-blur-md text-xs text-paper/90 border border-white/10">VFX &amp; Compositing</span>
@@ -249,7 +287,7 @@
         <p class="text-mute text-sm mt-1.5 max-w-md">Particle simulations, rotoscoping, and color matching pass for commercial spot.</p>
       </article>
 
-      <article class="project-card group reveal" data-category="edit">
+      <article class="project-card group" data-category="edit">
         <div class="thumb aspect-[4/3] relative overflow-hidden rounded-xl bg-panel">
           <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?q=80&w=1000&auto=format&fit=crop" alt="Global pitch manifesto" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
           <span class="absolute bottom-4 left-4 px-3 py-1 rounded-full bg-black/70 backdrop-blur-md text-xs text-paper/90 border border-white/10">Commercial Edit</span>
@@ -258,7 +296,7 @@
         <p class="text-mute text-sm mt-1.5 max-w-md">High-energy sizzle reel, sound design, and rhythmic pacing for agency pitch.</p>
       </article>
 
-      <article class="project-card group reveal" data-category="social">
+      <article class="project-card group" data-category="social">
         <div class="thumb aspect-[4/3] relative overflow-hidden rounded-xl bg-panel">
           <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=1000&auto=format&fit=crop" alt="Event recap and social cutdowns" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
           <span class="absolute bottom-4 left-4 px-3 py-1 rounded-full bg-black/70 backdrop-blur-md text-xs text-paper/90 border border-white/10">Short-Form &amp; Social</span>
@@ -267,7 +305,7 @@
         <p class="text-mute text-sm mt-1.5 max-w-md">Fast-paced 1:1 and 9:16 social deliverables with custom kinetic typography.</p>
       </article>
 
-      <article class="project-card group reveal" data-category="motion">
+      <article class="project-card group" data-category="motion">
         <div class="thumb aspect-[4/3] relative overflow-hidden rounded-xl bg-panel">
           <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1000&auto=format&fit=crop" alt="Title sequence and broadcast package" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
           <span class="absolute bottom-4 left-4 px-3 py-1 rounded-full bg-black/70 backdrop-blur-md text-xs text-paper/90 border border-white/10">Motion Design</span>
@@ -276,137 +314,22 @@
         <p class="text-mute text-sm mt-1.5 max-w-md">2D/3D hybrid motion graphics, custom shaders, and audio-reactive elements.</p>
       </article>
     </div>
-  </section>
+  
+    </section>
 
-  <!-- In numbers -->
-  <section id="numbers" class="px-6 md:px-10 max-w-[90rem] mx-auto mb-28 md:mb-40 scroll-mt-20">
-    <p class="eyebrow mb-3">(In numbers)</p>
-    <h2 class="font-display text-4xl md:text-6xl font-extrabold tracking-tight mb-12">How we work, counted</h2>
-    <div class="grid md:grid-cols-3 border-t border-line">
-      <div class="py-8 md:pr-8 md:border-r border-line reveal">
-        <div class="stat-num text-cr"><span class="roll" data-roll="4" aria-hidden="true"></span><span class="sr-only">4</span></div>
-        <p class="font-display text-xl font-bold mt-4">Steps in every engagement</p>
-        <p class="text-mute text-sm mt-1.5 max-w-xs">Brief, plan, deliver, handover. Same path whether it's a film or a building.</p>
-      </div>
-      <div class="py-8 md:px-8 md:border-r border-line border-t md:border-t-0 reveal reveal-d1">
-        <div class="stat-num text-cb"><span class="roll" data-roll="3" aria-hidden="true"></span><span class="sr-only">3</span></div>
-        <p class="font-display text-xl font-bold mt-4">Aspect ratios delivered</p>
-        <p class="text-mute text-sm mt-1.5 max-w-xs">16:9, 1:1 and 9:16, so one edit works on every platform.</p>
-      </div>
-      <div class="py-8 md:pl-8 border-t md:border-t-0 border-line reveal reveal-d2">
-        <div class="stat-num text-cg"><span class="roll" data-roll="2" aria-hidden="true"></span><span class="sr-only">2</span></div>
-        <p class="font-display text-xl font-bold mt-4">Editing suites</p>
-        <p class="text-mute text-sm mt-1.5 max-w-xs">Premiere Pro and DaVinci Resolve, chosen to suit your pipeline.</p>
-      </div>
-    </div>
+    <!-- Process -->
+    <section id="process" class="px-6 md:px-10 max-w-[90rem] mx-auto py-24">
+      <h2 class="font-display font-bold tracking-[-.06em] leading-[.86] text-[clamp(3rem,8vw,8rem)]">The process</h2>
+      <p class="text-mute mt-5 max-w-sm">Four stages that overlap, so the next one is ready before the last one ends. Films and buildings follow the same path.</p>
+      <div class="gantt mt-14" id="gantt"><div class="g-cols"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="g-row"><div class="g-bar" style="grid-column:1/3"><span>Brief</span></div></div><div class="g-row"><div class="g-bar" style="grid-column:3/6"><span>Plan</span></div></div><div class="g-row"><div class="g-bar" style="grid-column:5/11"><span>Deliver</span></div></div><div class="g-row"><div class="g-bar" style="grid-column:10/13"><span>Handover</span></div></div></div>
+      <ol class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-6"><li class="border-t border-line pt-4"><span class="font-display text-3xl font-semibold text-mute">01</span><div class="font-semibold mt-2">Brief</div><p class="text-mute text-sm mt-1">We agree goals, constraints and what success looks like.</p></li><li class="border-t border-line pt-4"><span class="font-display text-3xl font-semibold text-mute">02</span><div class="font-semibold mt-2">Plan</div><p class="text-mute text-sm mt-1">Scope, programme and budget in one document.</p></li><li class="border-t border-line pt-4"><span class="font-display text-3xl font-semibold text-mute">03</span><div class="font-semibold mt-2">Deliver</div><p class="text-mute text-sm mt-1">Weekly coordination, reviews and reporting.</p></li><li class="border-t border-line pt-4"><span class="font-display text-3xl font-semibold text-mute">04</span><div class="font-semibold mt-2">Handover</div><p class="text-mute text-sm mt-1">Final records and a clean close-out.</p></li></ol>
+    </section>
 
-    <div class="mt-16 reveal">
-      <p class="eyebrow mb-5">(Toolstack)</p>
-      <div class="flex flex-wrap gap-3">
-        <span class="tool-chip">Premiere Pro</span>
-        <span class="tool-chip">DaVinci Resolve</span>
-        <span class="tool-chip">After Effects</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- Studio capabilities -->
-  <section id="services" class="px-6 md:px-10 max-w-[90rem] mx-auto mb-28 scroll-mt-20">
-    <p class="eyebrow mb-3">(Capabilities)</p><h2 class="font-display text-4xl md:text-6xl font-extrabold tracking-tight mb-10">Capabilities &amp; toolstack</h2>
-    <div class="grid md:grid-cols-3 border-t border-line">
-      <a href="video-editing.html" class="group block py-8 reveal md:pr-8 md:border-r border-line">
-        <div class="aspect-[16/9] rounded-xl overflow-hidden border border-line mb-6"><svg class="w-full h-full" viewBox="0 0 800 400" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><use href="#art-video-editing"/></svg></div>
-        <div class="text-sm text-cr">Post-production</div>
-        <h3 class="font-display text-xl font-bold mt-2 mb-3 group-hover:text-cr transition">Video Editing</h3>
-        <p class="text-mute text-sm leading-relaxed">Narrative assembly, commercial pacing, color grading, and multi-cam synchronization in Premiere Pro and DaVinci Resolve.</p>
-        <span class="inline-flex items-center gap-1.5 mt-5 text-sm text-paper">View service <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
-      </a>
-      <a href="motion-design-vfx.html" class="group block py-8 reveal reveal-d1 md:px-8 md:border-r border-line border-t md:border-t-0">
-        <div class="aspect-[16/9] rounded-xl overflow-hidden border border-line mb-6"><svg class="w-full h-full" viewBox="0 0 800 400" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><use href="#art-motion-design-vfx"/></svg></div>
-        <div class="text-sm text-cr">Animation</div>
-        <h3 class="font-display text-xl font-bold mt-2 mb-3 group-hover:text-cr transition">Motion Design &amp; VFX</h3>
-        <p class="text-mute text-sm leading-relaxed">Kinetic typography, 2D/3D compositing, rotoscoping, particle effects, and custom tool scripting in After Effects.</p>
-        <span class="inline-flex items-center gap-1.5 mt-5 text-sm text-paper">View service <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
-      </a>
-      <a href="sound-design-mix.html" class="group block py-8 reveal reveal-d2 md:pl-8 border-t md:border-t-0 border-line">
-        <div class="aspect-[16/9] rounded-xl overflow-hidden border border-line mb-6"><svg class="w-full h-full" viewBox="0 0 800 400" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><use href="#art-sound-design-mix"/></svg></div>
-        <div class="text-sm text-cr">Audio &amp; finishing</div>
-        <h3 class="font-display text-xl font-bold mt-2 mb-3 group-hover:text-cr transition">Sound Design &amp; Mix</h3>
-        <p class="text-mute text-sm leading-relaxed">Bespoke SFX layering, music mastering, and stem mixing to drive visual impact and viewer retention.</p>
-        <span class="inline-flex items-center gap-1.5 mt-5 text-sm text-paper">View service <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
-      </a>
-    </div>
-  </section>
-
-  <!-- NEW: Architecture consulting & project management -->
-  <section id="consulting" class="bg-panel border-y border-line py-24 px-6 mb-28 scroll-mt-16">
-    <div class="max-w-[90rem] mx-auto">
-      <div class="max-w-2xl mb-14">
-        <h2 class="font-display text-3xl md:text-5xl font-extrabold tracking-tight leading-[1.08]">Architecture consulting and project management</h2>
-        <p class="text-mute text-lg mt-5 font-light leading-relaxed">
-          Independent advice and hands-on delivery for homeowners, developers, and brands building physical spaces. Clear decisions early, fewer surprises on site.
-        </p>
-      </div>
-
-      <div class="grid lg:grid-cols-2 gap-6">
-        <!-- Architecture consulting -->
-        <div id="architecture" class="rounded-2xl border border-line bg-ink p-8 scroll-mt-24">
-          <div class="-mx-8 -mt-8 mb-8 aspect-[21/9] overflow-hidden rounded-t-2xl border-b border-line"><svg class="w-full h-full" viewBox="0 0 800 400" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><use href="#art-architecture-consulting"/></svg></div>
-          <div class="flex items-center gap-3">
-            <span class="w-3 h-3 rounded-full bg-cb"></span>
-            <h3 class="font-display text-2xl font-bold">Architecture consulting</h3>
-          </div>
-          <p class="text-mute text-sm mt-3 mb-7 max-w-md">An independent second opinion on your design, from first sketch to submission.</p>
-          <ul class="rule-list">
-            <li class="py-4"><strong class="font-semibold">Concept &amp; feasibility review</strong><p class="text-mute text-sm mt-1">Test the site, budget, and brief against each other before the design commits.</p></li>
-            <li class="py-4"><strong class="font-semibold">Design development advice</strong><p class="text-mute text-sm mt-1">Layouts, materials, and details reviewed with an independent eye.</p></li>
-            <li class="py-4"><strong class="font-semibold">Planning &amp; approvals guidance</strong><p class="text-mute text-sm mt-1">Prepare submissions and respond to authority queries with confidence.</p></li>
-            <li class="py-4"><strong class="font-semibold">Architectural visualisation</strong><p class="text-mute text-sm mt-1">Walkthrough films, renders, and motion pieces for client sign-off and marketing.</p></li>
-          </ul>
-          <a href="architecture-consulting.html" class="inline-flex items-center gap-1.5 mt-6 text-sm text-paper hover:underline underline-offset-4">View architecture consulting page <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
-        </div>
-
-        <!-- Project management -->
-        <div id="management" class="rounded-2xl border border-line bg-ink p-8 scroll-mt-24">
-          <div class="-mx-8 -mt-8 mb-8 aspect-[21/9] overflow-hidden rounded-t-2xl border-b border-line"><svg class="w-full h-full" viewBox="0 0 800 400" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><use href="#art-project-management"/></svg></div>
-          <div class="flex items-center gap-3">
-            <span class="w-3 h-3 rounded-full bg-cg"></span>
-            <h3 class="font-display text-2xl font-bold">Project management</h3>
-          </div>
-          <p class="text-mute text-sm mt-3 mb-7 max-w-md">One accountable lead keeping scope, schedule, and budget moving together.</p>
-          <ul class="rule-list">
-            <li class="py-4"><strong class="font-semibold">Scope, schedule &amp; budget</strong><p class="text-mute text-sm mt-1">A single plan, tracked and updated every week.</p></li>
-            <li class="py-4"><strong class="font-semibold">Consultant &amp; contractor coordination</strong><p class="text-mute text-sm mt-1">Briefs, tenders, and site meetings run to a clear agenda.</p></li>
-            <li class="py-4"><strong class="font-semibold">Risk &amp; change control</strong><p class="text-mute text-sm mt-1">Issues raised early and changes priced before they are built.</p></li>
-            <li class="py-4"><strong class="font-semibold">Reporting &amp; handover</strong><p class="text-mute text-sm mt-1">Plain-language progress updates and complete handover documentation.</p></li>
-          </ul>
-          <a href="project-management.html" class="inline-flex items-center gap-1.5 mt-6 text-sm text-paper hover:underline underline-offset-4">View project management page <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
-        </div>
-      </div>
-
-      <!-- Process: a real sequence -->
-      <div class="mt-16">
-        <h3 class="font-display text-xl font-bold mb-6">How an engagement runs</h3>
-        <ol class="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-6">
-          <li class="border-t border-line pt-4 reveal"><span class="font-display text-3xl font-extrabold text-mute">1</span><div class="font-semibold mt-1">Brief</div><p class="text-mute text-sm mt-1">We agree goals, constraints, and what success looks like.</p></li>
-          <li class="border-t border-line pt-4 reveal"><span class="font-display text-3xl font-extrabold text-mute">2</span><div class="font-semibold mt-1">Plan</div><p class="text-mute text-sm mt-1">Scope, programme, and budget set out in one document.</p></li>
-          <li class="border-t border-line pt-4 reveal"><span class="font-display text-3xl font-extrabold text-mute">3</span><div class="font-semibold mt-1">Deliver</div><p class="text-mute text-sm mt-1">Weekly coordination, reviews, and reporting.</p></li>
-          <li class="border-t border-line pt-4 reveal"><span class="font-display text-3xl font-extrabold text-mute">4</span><div class="font-semibold mt-1">Handover</div><p class="text-mute text-sm mt-1">Final records, lessons learned, and a clean close-out.</p></li>
-        </ol>
-      </div>
-
-      <div class="mt-14 flex flex-wrap items-center gap-4">
-        <a href="mailto:azwina@chroma3.me?subject=Architecture%20consulting%20%2F%20project%20management%20enquiry" class="px-6 py-3 rounded-full bg-paper text-ink font-medium text-sm hover:bg-white transition">Discuss a project</a>
-        <span class="text-sm text-mute">Consulting and studio work can be combined on one engagement.</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- Social Feed (live Instagram embeds) -->
-  <section id="social" class="px-6 md:px-10 max-w-[90rem] mx-auto mb-28 scroll-mt-20">
+    <!-- Social Feed (live Instagram embeds) -->
+  <section id="social" class="px-6 md:px-10 max-w-[90rem] py-24 mx-auto mb-28 scroll-mt-20">
     <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-5">
       <div>
-        <p class="eyebrow mb-3">(Feed)</p><h2 class="font-display text-4xl md:text-6xl font-extrabold tracking-tight">On the feed</h2>
+        <h2 class="font-display font-bold tracking-[-.06em] leading-[.86] text-[clamp(3rem,8vw,8rem)]">On the feed</h2>
         <p class="text-mute mt-2">Latest short-form edits, motion tests, and visual recaps on Instagram &amp; TikTok.</p>
       </div>
       <div class="flex items-center gap-3 text-xs">
@@ -426,12 +349,12 @@
       <div class="rounded-xl overflow-hidden bg-panel border border-line h-[540px]"><iframe src="https://www.instagram.com/p/DdnxyVoNExp/embed" title="Instagram post" class="w-full h-full" frameborder="0" scrolling="no" allowtransparency="true" loading="lazy"></iframe></div>
     </div>
   </section>
+  </main>
 
-  <!-- Footer / Contact -->
-  <footer id="contact" class="border-t border-line pt-20 pb-10 px-6 md:px-10 scroll-mt-16">
+  <footer id="contact" class="border-t border-line pt-24 pb-10 px-6 md:px-10">
     <div class="max-w-[90rem] mx-auto">
-      <p class="eyebrow mb-6">(Contact)</p>
-      <form id="brief-form" class="fill-form reveal" autocomplete="off">
+      <p class="eyebrow mb-8">Start a project</p>
+      <form id="brief-form" class="fill-form" autocomplete="off">
         Hi CHROMA3, I'm
         <input id="f-name" type="text" placeholder="your name" size="10" aria-label="Your name" required />
         and I'd like help with
@@ -452,121 +375,127 @@
         <input id="f-email" type="email" placeholder="your email" size="14" aria-label="Your email" required />
         <button type="submit" class="mt-8 md:mt-0 md:ml-4 align-middle inline-flex items-center gap-2 px-6 py-3 rounded-full bg-paper text-ink font-medium text-base hover:bg-white transition" style="font-family:'Hanken Grotesk',sans-serif;letter-spacing:0">Send brief <span aria-hidden="true">→</span></button>
       </form>
-      <p class="text-mute text-sm mt-8 max-w-lg">This opens your email app with the brief filled in. Or write directly: <a href="mailto:azwina@chroma3.me" class="text-paper underline decoration-cr underline-offset-4 decoration-2 hover:decoration-cb transition">azwina@chroma3.me</a>. Available for full-day bookings, project retainers, remote collaborations, and consulting.</p>
+      <p class="text-mute text-sm mt-8 max-w-lg">This opens your email app with the brief filled in. Or write directly: <a href="mailto:azwina@chroma3.me" class="text-paper underline underline-offset-4">azwina@chroma3.me</a>. Available for full-day bookings, retainers, remote collaborations, and consulting.</p>
     </div>
-
     <div class="max-w-[90rem] mx-auto mt-24 flex flex-col md:flex-row md:items-end justify-between gap-8 border-t border-line pt-8">
       <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-mute">
-        <a href="#" class="hover:text-paper transition">Instagram</a>
-        <a href="#" class="hover:text-paper transition">TikTok</a>
-        <a href="#" class="hover:text-paper transition">YouTube</a>
-        <a href="#" class="hover:text-paper transition">Vimeo</a>
-        <a href="#" class="hover:text-paper transition">LinkedIn</a>
+        <a href="#work" class="hover:text-paper">Work</a><a href="#services" class="hover:text-paper">Capabilities</a><a href="#social" class="hover:text-paper">Feed</a><a href="#contact" class="hover:text-paper">Contact</a>
       </div>
       <div class="text-xs text-mute">© 2026 CHROMA3</div>
     </div>
-    <div class="mt-10 overflow-hidden" aria-hidden="true"><div class="wordmark text-center opacity-[.12] select-none" style="font-size:clamp(3rem,19vw,19rem)">CHROMA3</div></div>
+    <div class="mt-8 overflow-hidden" aria-hidden="true"><div class="font-display font-bold tracking-[-.065em] leading-[.8] text-[19vw] whitespace-nowrap">CHROMA3<sup class="text-[.3em] align-top">®</sup></div></div>
   </footer>
-  <div class="cursor-dot" id="cursor" aria-hidden="true"></div>
 
   <script>
-    // Showreel: load and autoplay YouTube on click
     function playShowreel() {
       const c = document.getElementById('reel-container');
       c.removeAttribute('onclick'); c.removeAttribute('role'); c.removeAttribute('tabindex'); c.removeAttribute('onkeydown');
       c.innerHTML = '<iframe class="w-full h-full" src="https://www.youtube.com/embed/ihfukjl8ANg?autoplay=1&rel=0&modestbranding=1" title="CHROMA3 Showreel" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';
     }
-
-    // Filter selected work
     function filterProjects(category, event) {
       document.querySelectorAll('.filter-btn').forEach(b => b.setAttribute('aria-pressed', 'false'));
       event.currentTarget.setAttribute('aria-pressed', 'true');
       document.querySelectorAll('.project-card').forEach(card => {
         card.style.display = (category === 'all' || card.dataset.category === category) ? 'block' : 'none';
       });
+      if (window.ScrollTrigger) ScrollTrigger.refresh();
     }
 
-    // Full-screen menu
-    const menuBtn = document.getElementById('menu-btn');
-    const overlay = document.getElementById('menu-overlay');
-    function setMenu(open){
-      overlay.classList.toggle('open', open);
-      overlay.setAttribute('aria-hidden', String(!open));
+    // Menu
+    const menuBtn = document.getElementById('menu-btn'), overlay = document.getElementById('menu-overlay');
+    function setMenu(open) {
+      overlay.classList.toggle('open', open); overlay.setAttribute('aria-hidden', String(!open));
       menuBtn.setAttribute('aria-expanded', String(open));
-      document.body.style.overflow = open ? 'hidden' : '';
+      if (window.lenis) open ? lenis.stop() : lenis.start();
     }
     menuBtn.addEventListener('click', () => setMenu(true));
     document.getElementById('menu-close').addEventListener('click', () => setMenu(false));
     overlay.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
     document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 
-    // Scroll reveals
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
-    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-
-    // Rolling digits
-    (function(){
-      const els = document.querySelectorAll('[data-roll]');
-      els.forEach(el => {
-        const n = +el.dataset.roll;
-        el.innerHTML = '<span class="roll-col">' + [0,1,2,3,4,5,6,7,8,9].map(d => '<span>' + d + '</span>').join('') + '</span>';
-        el.firstChild.style.transform = 'translateY(0)';
-        el._n = n;
-      });
-      const o = new IntersectionObserver(es => es.forEach(e => {
-        if (!e.isIntersecting) return;
-        const el = e.target, col = el.firstChild;
-        if (matchMedia('(prefers-reduced-motion:reduce)').matches) col.style.transition = 'none';
-        col.style.transform = 'translateY(-' + el._n + 'em)';
-        o.unobserve(el);
-      }), { threshold: .6 });
-      els.forEach(el => o.observe(el));
-    })();
-
-    // Statement: words light up as you scroll
-    (function(){
-      const el = document.getElementById('statement'); if (!el) return;
-      el.innerHTML = el.textContent.trim().split(/\s+/).map(w => '<span class="w">' + w + '</span>').join(' ');
-      const words = el.querySelectorAll('.w');
-      function update(){
-        const r = el.getBoundingClientRect(), vh = innerHeight;
-        const p = Math.min(1, Math.max(0, (vh * .85 - r.top) / (r.height + vh * .35)));
-        const n = Math.round(p * words.length);
-        words.forEach((w, i) => w.classList.toggle('on', i < n));
-      }
-      addEventListener('scroll', update, { passive: true }); addEventListener('resize', update); update();
-    })();
-
-    // Hero glow follows the pointer
-    (function(){
-      const hero = document.getElementById('hero-mark'); if (!hero || matchMedia('(pointer:coarse)').matches) return;
-      const dots = hero.querySelectorAll('.wm-glow i');
-      addEventListener('mousemove', e => {
-        const x = (e.clientX / innerWidth - .5), y = (e.clientY / innerHeight - .5);
-        dots.forEach((d, i) => d.style.transform = 'translate(' + (x * (60 + i * 40)) + '%,' + (y * (40 + i * 30)) + '%)');
-      });
-    })();
-
-    // Custom cursor
-    (function(){
-      const c = document.getElementById('cursor'); if (!c || matchMedia('(pointer:coarse)').matches) return;
-      addEventListener('mousemove', e => { c.style.opacity = 1; c.style.transform = 'translate(' + e.clientX + 'px,' + e.clientY + 'px)'; });
-      document.querySelectorAll('a, button, .project-card, [role=button]').forEach(el => {
-        el.addEventListener('mouseenter', () => c.classList.add('big'));
-        el.addEventListener('mouseleave', () => c.classList.remove('big'));
-      });
-    })();
-
-    // Contact: fill-in-the-blank -> mailto
+    // Contact form -> mailto
     document.getElementById('brief-form').addEventListener('submit', e => {
       e.preventDefault();
-      const name = document.getElementById('f-name').value.trim();
-      const svc = document.getElementById('f-service').value;
-      const time = document.getElementById('f-time').value;
-      const mail = document.getElementById('f-email').value.trim();
-      const body = "Hi CHROMA3,\n\nI'm " + name + " and I'd like help with " + svc + ".\nTimeframe: " + time + ".\nReach me at " + mail + ".\n";
-      location.href = 'mailto:azwina@chroma3.me?subject=' + encodeURIComponent('New brief: ' + svc) + '&body=' + encodeURIComponent(body);
+      const v = id => document.getElementById(id).value.trim();
+      const body = "Hi CHROMA3,\n\nI'm " + v('f-name') + " and I'd like help with " + v('f-service') + ".\nTimeframe: " + v('f-time') + ".\nReach me at " + v('f-email') + ".\n";
+      location.href = 'mailto:azwina@chroma3.me?subject=' + encodeURIComponent('New brief: ' + v('f-service')) + '&body=' + encodeURIComponent(body);
     });
+
+    // Statement words
+    const st = document.getElementById('statement');
+    st.innerHTML = st.textContent.trim().split(/\s+/).map(w => '<span class="w">' + w + '</span>').join(' ');
+
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const mark = document.getElementById('mark'), slot = document.getElementById('mark-slot');
+
+    // Place the wordmark at the bottom of the hero (also used when motion is off)
+    function markStart() { return innerHeight - (innerWidth < 768 ? 24 : 32) - mark.offsetHeight; }
+
+    if (reduce || !window.gsap) {
+      mark.style.top = '18px'; mark.style.fontSize = '28px';
+      document.querySelectorAll('.w').forEach(w => w.classList.add('on'));
+      document.getElementById('reel-card').style.cssText = 'position:relative;top:auto;left:auto;margin:2rem auto 0';
+      document.querySelector('.motion-wrap').style.height = 'auto';
+      document.querySelector('.motion-sticky').style.position = 'relative';
+    } else {
+      gsap.registerPlugin(ScrollTrigger);
+      window.lenis = new Lenis({ duration: 1.15, smoothWheel: true });
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
+      document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+        const id = a.getAttribute('href'); if (id.length < 2 && id !== '#') return;
+        const t = id === '#top' ? 0 : document.querySelector(id); if (t === null) return;
+        e.preventDefault(); lenis.scrollTo(t, { offset: id === '#top' ? 0 : -20 });
+      }));
+
+      // 1. Wordmark: big at the bottom of the hero -> small logo in the top-left
+      mark.style.top = '0px';
+      gsap.set(mark, { y: markStart });
+      gsap.from(mark, { yPercent: 30, opacity: 0, duration: 1.2, ease: 'expo.out', delay: .1 });
+      gsap.to(mark, {
+        y: 20, scale: () => 30 / mark.offsetHeight, ease: 'none',
+        scrollTrigger: { trigger: '#hero', start: 'top top', end: () => '+=' + innerHeight * .75, scrub: true, invalidateOnRefresh: true }
+      });
+      gsap.to(['#hero-c', '#hero-intro'], { opacity: 0, y: -40, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: '+=300', scrub: true } });
+
+      // 2. Card stack: deal in on load, fan out and drift on scroll
+      const cardsEls = gsap.utils.toArray('.hcard');
+      const rot = [-14, -6, 5, 12], dx = [-12, -4, 4, 10];
+      gsap.fromTo(cardsEls, { y: 400, rotate: 0, opacity: 0 }, { y: 0, opacity: 1, rotate: i => rot[i] * .45, xPercent: i => dx[i] * .5, duration: 1.4, ease: 'expo.out', stagger: .08, delay: .15 });
+      gsap.to(cardsEls, { rotate: i => rot[i] * 1.4, xPercent: i => dx[i] * 3.2, y: i => -60 - i * 50, ease: 'none',
+        scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true } });
+
+      // 3. Statement words light up
+      const words = st.querySelectorAll('.w');
+      ScrollTrigger.create({ trigger: st, start: 'top 80%', end: 'bottom 45%', scrub: true,
+        onUpdate: s => { const n = Math.round(s.progress * words.length); words.forEach((w, i) => w.classList.toggle('on', i < n)); } });
+
+      // 4. Generic rise-in
+      gsap.utils.toArray('.up, .svc, .num-row, .project-card, #process ol li').forEach(el => {
+        gsap.fromTo(el, { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 88%' } });
+      });
+
+      // 5. Frames in motion: showreel card rides up over the pinned words
+      gsap.fromTo('#reel-card', { yPercent: -50, y: () => innerHeight * .75, scale: .7 }, { yPercent: -50, y: () => -innerHeight * .2, scale: 1, ease: 'none',
+        scrollTrigger: { trigger: '.motion-wrap', start: 'top top', end: 'bottom bottom', scrub: true, invalidateOnRefresh: true } });
+      gsap.fromTo('.motion-word', { yPercent: 40 }, { yPercent: -40, ease: 'none',
+        scrollTrigger: { trigger: '.motion-wrap', start: 'top bottom', end: 'bottom top', scrub: true } });
+
+      // 6. Letters light up on the active service
+      gsap.utils.toArray('.svc').forEach(el => ScrollTrigger.create({ trigger: el, start: 'top 55%', end: 'bottom 55%',
+        onToggle: s => el.querySelector('.svc-letter').style.color = s.isActive ? '#f2f1ee' : '' }));
+
+      // 7. Image-filled numbers: the picture drifts inside the digit
+      gsap.utils.toArray('.clip-num').forEach(el => gsap.fromTo(el, { backgroundPosition: '50% 0%' }, { backgroundPosition: '50% 100%', ease: 'none',
+        scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } }));
+      gsap.utils.toArray('.clip-num').forEach(el => gsap.from(el, { yPercent: 25, scale: .9, opacity: 0, duration: 1.3, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 85%' } }));
+
+      // 8. Process bars grow as you scroll
+      gsap.utils.toArray('.g-bar').forEach((b, i) => gsap.fromTo(b, { scaleX: 0 }, { scaleX: 1, ease: 'none',
+        scrollTrigger: { trigger: '#gantt', start: () => 'top ' + (80 - i * 8) + '%', end: () => 'top ' + (45 - i * 8) + '%', scrub: true } }));
+
+      addEventListener('load', () => ScrollTrigger.refresh());
+    }
   </script>
 </body>
 </html>

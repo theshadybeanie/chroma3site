@@ -1,5 +1,19 @@
 /* Shared scripts for CHROMA3 service pages */
 (function () {
+  // Header: hide while scrolling down, bring back (on a dark bar) when scrolling up
+  (function () {
+    const b = document.body; let last = scrollY;
+    const threshold = () => document.getElementById('hero') ? innerHeight * .8 : 80;
+    addEventListener('scroll', () => {
+      const y = scrollY;
+      if (y < threshold()) b.classList.remove('hdr-hide', 'hdr-bar');
+      else if (y > last + 4) b.classList.add('hdr-hide');
+      else if (y < last - 4) { b.classList.remove('hdr-hide'); b.classList.add('hdr-bar'); }
+      last = y;
+    }, { passive: true });
+    document.addEventListener('focusin', () => b.classList.remove('hdr-hide'));
+  })();
+
   // Menu
   const menuBtn = document.getElementById('menu-btn'), overlay = document.getElementById('menu-overlay');
   function setMenu(open) {
